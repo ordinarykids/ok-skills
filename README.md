@@ -16,7 +16,7 @@ claude plugin marketplace add ordinarykids/ok-skills
 claude plugin install ok@ok-skills
 ```
 
-Restart Claude Code, then type `/ok:make` and give it a document. While this repository is private, you need to be invited to it and signed in to GitHub on your computer.
+Restart Claude Code, then type `/ok:make` and give it a document.
 
 You need [Node](https://nodejs.org) 22.19 or later and Google Chrome. Video also needs [ffmpeg](https://ffmpeg.org), and reading PDFs needs `pdftotext`, which comes with Poppler. On a Mac, `brew install node ffmpeg poppler` gets all but Chrome.
 
