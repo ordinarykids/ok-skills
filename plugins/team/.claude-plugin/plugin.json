@@ -1,0 +1,6 @@
+{
+  "name": "team",
+  "author": {"name":"Jason"},
+  "version": "0.1.0",
+  "description": "A small product team: a lead, researcher, planner, designer, two engineers, QA, deploy and presenter, who pass work through files."
+}

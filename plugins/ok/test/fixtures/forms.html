@@ -1,0 +1,18 @@
+<!doctype html><html lang="en" data-look="paper"><head><meta charset="utf-8"><title>Forms</title>
+<link rel="stylesheet" href="../../system/dist/ok.tokens.css"><link rel="stylesheet" href="../../system/css/ok.css">
+<script>window.asked = 0; const raf = requestAnimationFrame; window.requestAnimationFrame = (f) => (asked++, raf(f));</script>
+<script src="../../system/js/ok.dots.js"></script><script src="../../system/js/ok.forms.js"></script><script src="../../system/js/ok.motion.js"></script></head>
+<body class="ok-wrap">
+<h1 class="ok-display-l"><span>Borrow</span> <span id="word">anything.</span></h1>
+<canvas id="form" style="width:540px;height:400px;display:block" role="img" aria-label="A form"></canvas>
+<button class="ok-link" id="hold" data-ok-play="#form">Pause</button>
+<div class="ok-picks" id="picks" data-ok="picks" role="group" aria-label="Choose"><button type="button" aria-pressed="true"><b>Ring</b><small>612 in</small></button><button type="button" aria-pressed="false"><b>Saw</b><small>1 in</small></button><button type="button" aria-pressed="false"><b>Wave</b><small>2 in</small></button></div>
+<script>
+const { disc, sheet } = OKDots.solids;
+const forms = {
+  ring: 'open-dot',
+  saw: { parts: [disc({ outer: 300, inner: 50, spin: [0, 0, 1] })] },
+  wave: { parts: [sheet({ width: 600, height: 300 })], move: ([x, y, z], t) => [x, y, z + 40 * Math.sin(x / 60 + t)] },
+};
+</script>
+</body></html>

@@ -1,0 +1,53 @@
+{
+  "name": "ink",
+  "label": "Ink",
+  "color": {
+    "backgroundPrimary": "#181816",
+    "backgroundSecondary": "#242421",
+    "backgroundInversePrimary": "#FAF9F6",
+    "backgroundAccent": "#E4FC51",
+    "contentPrimary": "#FAF9F6",
+    "contentSecondary": "#A3A39D",
+    "contentInversePrimary": "#181816",
+    "contentOnAccent": "#191A18",
+    "borderOpaque": "#3A3A36",
+    "borderSelected": "#FAF9F6",
+    "focus": "#FAF9F6",
+    "data": [
+      "#EC392D",
+      "#69B5E0",
+      "#FFC72E",
+      "#84B845",
+      "#873C95"
+    ]
+  },
+  "type": {
+    "family": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "weightRegular": 400,
+    "weightMedium": 500,
+    "weightStrong": 500
+  },
+  "shape": {
+    "radiusAction": "40px",
+    "radiusField": "10px",
+    "radiusContainer": "0px",
+    "hairline": "1px"
+  },
+  "imagery": {
+    "style": "geometry",
+    "note": "White line work and flat shapes on the dark."
+  },
+  "motion": {
+    "character": "quiet",
+    "typeEnter": "line-roll"
+  },
+  "sound": {
+    "note": "Sparse tonal pulse."
+  },
+  "forbid": [
+    "shadow",
+    "gradient",
+    "glass",
+    "bevel"
+  ]
+}

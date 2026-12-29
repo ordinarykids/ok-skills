@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-look="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look and feel</title>
+<link rel="stylesheet" href="_ok/ok.tokens.css">
+<link rel="stylesheet" href="_ok/ok.css">
+<script src="_ok/ok.geometry.js"></script>
+<script src="_ok/ok.notation.js"></script>
+<script src="_ok/ok.marks.js"></script>
+<script src="_ok/ok.motion.js"></script>
+<style>
+  .first { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 100vh; min-height: 100svh; }
+  .stage { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--ok-space-8); padding-top: var(--ok-space-8); }
+  .stage .ok-media { min-height: 320px; height: 100%; aspect-ratio: auto; }
+  .words { display: grid; grid-template-columns: 8fr 4fr; align-items: end; gap: var(--ok-space-6); }
+  .words h1 { font-size: clamp(52px, 9.5vw, 144px); font-weight: var(--ok-weight-strong); line-height: 0.88; letter-spacing: -0.065em; }
+  .words h1 > span { display: block; }
+  .words p { min-height: 4em; }
+
+  .fields { display: grid; grid-template-columns: 74fr 20fr 6fr; height: clamp(320px, 38vw, 560px); border: var(--ok-hairline) solid var(--ok-border-opaque); }
+  .fields > div { display: grid; align-content: end; padding: var(--ok-space-6); }
+  .roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--ok-space-6); }
+  .role { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: var(--ok-space-3); padding-block: var(--ok-space-4); border-top: var(--ok-hairline) solid var(--ok-border-opaque); font-size: 14px; }
+  .role i { width: 20px; height: 20px; border: var(--ok-hairline) solid var(--ok-border-opaque); border-radius: 50%; }
+
+  .specimen { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--ok-space-6); align-items: baseline; padding-block: var(--ok-space-8); border-top: var(--ok-hairline) solid var(--ok-border-opaque); }
+  .specimen p { max-width: 32em; }
+
+  /* Real markup at three quarters of its size. Not to be used, only seen, so it is inert. */
+  .screen { overflow: hidden; border: var(--ok-hairline) solid var(--ok-border-opaque); }
+  .screen > div { zoom: .76; display: grid; gap: var(--ok-space-8); height: 100%; padding: var(--ok-space-8); }
+  .screen--wide { aspect-ratio: 16 / 10; }
+  .screen--wide > div { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .screen canvas { width: 100%; height: 100%; min-height: 0; }
+
+  .marks { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border: 1px solid; border-width: 1px 0 0 1px; }
+  .marks > div { padding: 14%; border: 1px solid; border-width: 0 1px 1px 0; }
+  #turn { display: block; width: 100%; aspect-ratio: 23 / 20; max-height: 70vh; }
+  @media (max-width: 760px) {
+    .words { grid-template-columns: minmax(0, 1fr); }
+    .marks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .roles { grid-template-columns: 1fr; }
+    .fields { grid-template-columns: 1fr; grid-template-rows: 74fr 20fr 9fr; height: 480px; }
+    .fields > div { padding: var(--ok-space-3) var(--ok-space-4); }
+    .screen--wide { aspect-ratio: 4 / 5; }
+    .screen--wide > div { grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+    .specimen { grid-template-columns: 1fr; gap: var(--ok-space-2); }
+  }
+</style>
+</head>
+<body>
+<!-- The first view is the look, doing what it does. Replace: the words, the choices, the forms. -->
+<section class="first" data-view="Cover">
+  <div class="stage ok-wrap">
+    <div class="words">
+      <h1><span>Made of</span><span id="what">lines.</span></h1>
+      <p class="ok-lede" id="line" aria-live="polite">One thickness, drawn close. Where they bend you see a shape that is not there.</p>
+    </div>
+    <div class="ok-media"><canvas id="form" data-ok="geometry" data-ok-moment data-show="lens" role="img" aria-label="The way of drawing you choose"></canvas></div>
+  </div>
+  <div class="ok-wrap"><div class="ok-picks" id="picks" data-ok="picks" role="group" aria-label="Choose a way of drawing" style="--count: 4">
+    <button type="button" aria-pressed="true"><b>Line</b><small>Texture, bands</small></button>
+    <button type="button" aria-pressed="false"><b>Shape</b><small>Covers, tiles</small></button>
+    <button type="button" aria-pressed="false"><b>Space</b><small>Large pictures</small></button>
+    <button type="button" aria-pressed="false"><b>Gap</b><small>One place only</small></button>
+  </div></div>
+</section>
+
+<main class="ok-wrap ok-stack" style="--gap: calc(var(--ok-space-32) + var(--ok-space-8)); padding-block: var(--ok-space-32)">
+  <!-- Colour in the amounts it is used in. Replace: the headline and the names. -->
+  <section class="ok-stack" data-view="Colour" style="--gap: var(--ok-space-10)">
+    <h2 class="ok-display-m">Mostly empty.</h2>
+    <div class="fields">
+      <div style="background: var(--ok-background-primary)"><b>Ground</b><span class="ok-secondary" data-value="--ok-background-primary"></span></div>
+      <div style="background: var(--ok-content-primary); color: var(--ok-content-inverse-primary)"><b>Ink</b><span data-value="--ok-content-primary"></span></div>
+      <div style="background: var(--ok-background-accent)" role="img" aria-label="The accent"></div>
+    </div>
+    <div class="roles">
+      <div class="role"><i style="background: var(--ok-background-accent)"></i><span>Accent, once a view</span><span class="ok-secondary" data-value="--ok-background-accent"></span></div>
+      <div class="role"><i style="background: var(--ok-background-secondary)"></i><span>Raised</span><span class="ok-secondary" data-value="--ok-background-secondary"></span></div>
+      <div class="role"><i style="background: var(--ok-content-secondary)"></i><span>Quiet text</span><span class="ok-secondary" data-value="--ok-content-secondary"></span></div>
+      <div class="role"><i style="background: var(--ok-border-opaque)"></i><span>Hairline</span><span class="ok-secondary" data-value="--ok-border-opaque"></span></div>
+    </div>
+  </section>
+
+  <!-- Only the sizes the project uses, set in its own words. -->
+  <section class="ok-stack" data-view="Type" style="--gap: var(--ok-space-10)">
+    <h2 class="ok-display-l">Open until late.</h2>
+    <div>
+      <div class="specimen"><span class="ok-secondary">Display M</span><p class="ok-display-m">Two tables are left</p></div>
+      <div class="specimen"><span class="ok-secondary">Heading M</span><p class="ok-heading-m">The first evening is spent on one line</p></div>
+      <div class="specimen"><span class="ok-secondary">Paragraph L</span><p class="ok-paragraph-l">Paper, pencils and tables are here when you arrive. The room opens at six, and the buses leave from downstairs until midnight.</p></div>
+      <div class="specimen"><span class="ok-secondary">Label M</span><p class="ok-label-m">Take a seat</p></div>
+    </div>
+  </section>
+
+  <!-- The parts, holding real content. Show the ones this project needs. -->
+  <section class="ok-stack" data-view="Parts" style="--gap: var(--ok-space-10)">
+    <h2 class="ok-display-m">Every part, at work.</h2>
+    <div class="ok-grid" style="row-gap: var(--ok-space-16)">
+      <div class="ok-tabs" data-ok="tabs" style="--span: 7"><div role="tablist" aria-label="Classes">
+          <button class="ok-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">This term</button><button class="ok-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false">Waiting list</button><button class="ok-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false">History</button><span class="ok-tabs__indicator" aria-hidden="true"></span></div>
+        <div role="tabpanel" id="panel-1" aria-labelledby="tab-1"><div class="ok-list">
+          <div class="ok-row" style="--cols: 1fr 1fr 26%; --cols-narrow: 1fr 1fr 96px"><span>Lines</span><span class="ok-secondary">Rosa Marsh</span><span class="ok-status" data-state="review">3 places</span></div>
+          <div class="ok-row" style="--cols: 1fr 1fr 26%; --cols-narrow: 1fr 1fr 96px"><span>Circles</span><span class="ok-secondary">Kim Osei</span><span class="ok-status" data-state="backlog">Not open yet</span></div>
+          <div class="ok-row" style="--cols: 1fr 1fr 26%; --cols-narrow: 1fr 1fr 96px"><span>Corners</span><span class="ok-secondary">Lena Fort</span><span class="ok-status" data-state="done">Full</span></div></div></div>
+        <div role="tabpanel" id="panel-2" aria-labelledby="tab-2"><div class="ok-empty"><h3 class="ok-heading-xs">Nobody is waiting</h3><p class="ok-secondary">When a class is full, names go here.</p></div></div>
+        <div role="tabpanel" id="panel-3" aria-labelledby="tab-3"><div class="ok-table" tabindex="0" role="region" aria-label="Past classes"><table><thead><tr><th>Class</th><th>Teacher</th><th>Ended</th></tr></thead><tbody><tr><td>Shading</td><td>Ade Bello</td><td>16 May</td></tr></tbody></table></div></div></div>
+      <form class="ok-stack" id="reserve" style="--span: 4; grid-column-end: -1" novalidate>
+        <label class="ok-field"><span>Name</span><input name="who" autocomplete="off"><small>As you would sign a drawing</small></label>
+        <label class="ok-field"><span>Room</span><span class="ok-select"><select><option>Depot Road</option><option>Harbour</option></select></span></label>
+        <label class="ok-toggle"><input type="checkbox" role="switch" checked><span>Remind me on Monday</span></label>
+        <div class="ok-actions"><button class="ok-button">Take a seat</button><button class="ok-button ok-button--tertiary" type="reset">Clear</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Two small compositions from the parts above, or <img> once there are real screens. -->
+  <section class="ok-stack" data-view="Screens" style="--gap: var(--ok-space-10)">
+    <h2 class="ok-display-m">In the hand.</h2>
+    <div class="ok-grid" style="align-items: end">
+      <figure class="screen screen--wide" inert role="img" aria-label="Desktop: this term" style="--span: 8"><div>
+        <b style="grid-column: 1 / -1">Night School</b>
+        <p class="ok-display-m" style="align-self: end">Three places,<br>then two.</p>
+        <canvas data-ok="geometry" data-play="off" data-show="quarters" aria-hidden="true"></canvas>
+        <div class="ok-list" style="grid-column: 1 / -1"><div class="ok-row" style="--cols: 1fr 1fr 26%; --cols-narrow: 1fr 1fr 96px"><span>Lines</span><span>Rosa Marsh</span><span>3 places</span></div><div class="ok-row" style="--cols: 1fr 1fr 26%; --cols-narrow: 1fr 1fr 96px"><span>Circles</span><span>Kim Osei</span><span>Not open yet</span></div></div>
+      </div></figure>
+      <figure class="screen" inert role="img" aria-label="Phone: a place that is kept" style="--span: 4; aspect-ratio: 9 / 16"><div style="grid-template-rows: auto minmax(0, 1fr) auto auto auto">
+        <b>Night School</b>
+        <canvas data-ok="geometry" data-play="off" data-show="arches" aria-hidden="true"></canvas>
+        <p class="ok-display-s">Yours on Tuesday.</p>
+        <p class="ok-secondary">Lines, with Rosa Marsh. Table 7, from half past six.</p>
+        <span class="ok-button">Show at the door</span>
+      </div></figure>
+    </div>
+  </section>
+
+  <!-- Text, a picture and a figure, set the way this project sets them. Replace: the words, the drawing, the figure. -->
+  <section class="ok-grid" data-view="Reading" style="row-gap: var(--ok-space-10); align-items: end">
+    <div style="--span: 5"><h2 class="ok-display-m" style="margin-bottom: var(--ok-space-8)">Said once, in order.</h2><div class="ok-prose"><p>Everything here is the same line, bent. A circle is a line that comes home. A corner is two of them that disagree.</p><p>The area these two share is <span data-fact="pair.shared"></span>. Slide the marked centre and it changes here too.</p></div></div>
+    <figure style="--span: 7"><div class="ok-plate" id="pair" data-ok="plate" data-show="embrace"></div></figure>
+  </section>
+
+  <!-- Marks that sit together. Replace with the project's own, or take this out. -->
+  <section class="ok-stack" data-view="Marks" style="--gap: var(--ok-space-10)">
+    <h2 class="ok-display-m">One weight, no outlines.</h2>
+    <div class="marks"><div data-ok="mark" data-show="nave"></div><div data-ok="mark" data-show="trade"></div><div data-ok="mark" data-show="fold"></div><div data-ok="mark" data-show="tide"></div><div data-ok="mark" data-show="knot"></div><div data-ok="mark" data-show="weir"></div><div data-ok="mark" data-show="bite"></div><div data-ok="mark" data-show="absent"></div></div>
+  </section>
+
+  <!-- One interaction someone can hold. Replace: what it means here. -->
+  <section data-view="Motion" class="ok-grid" style="align-items: center">
+    <div class="ok-stack" style="--span: 5; --gap: var(--ok-space-8)">
+      <h2 class="ok-display-m">One becomes<br>the other.</h2>
+      <label class="ok-stack" style="--gap: var(--ok-space-3)"><span class="ok-secondary">Drag, and each piece turns</span><input class="ok-range" id="mix" type="range" min="0" max="100" value="0"></label>
+    </div>
+    <div style="--span: 7"><canvas id="turn" data-ok-moment role="img" aria-label="Overlapping circles that become petals as you drag"></canvas></div>
+  </section>
+</main>
+
+<script>
+  const id = (name) => document.getElementById(name);
+  const field = OK.geometry(id('form'));
+  id('form').dataset.okReady = '';
+  const ways = [
+    ['lens', 'lines.', 'One thickness, drawn close. Where they bend you see a shape that is not there.'],
+    ['mosaic', 'shapes.', 'Quarters and halves of the same circle, flat, edge to edge.'],
+    ['vaults', 'space.', 'Three directions, no vanishing point. One side black, one side ruled, one left alone.'],
+    ['void', 'what is left out.', 'Everything is drawn except the thing. Used once, where it counts.'],
+  ];
+  id('picks').addEventListener('ok-pick', (e) => {
+    const [show, word, line] = ways[e.detail.index];
+    field.show(show);
+    OK.swap(id('what'), word);
+    id('line').textContent = line;
+  });
+
+  // Dragged by hand, so it is drawn for that place and has no clock of its own.
+  const turn = OK.geometry(id('turn'), { show: 'trio', play: 'off' });
+  id('mix').addEventListener('input', (e) => turn.mix('trio', 'petals', e.target.value / 100));
+
+  id('reserve').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = e.target.who, field = input.closest('.ok-field'), missing = !input.value.trim();
+    field.toggleAttribute('data-invalid', missing);
+    input.setAttribute('aria-invalid', missing);
+    field.querySelector('small').textContent = missing ? 'We need a name for the table' : 'As you would sign a drawing';
+    if (missing) input.focus(); else OK.toast('A table is yours');
+  });
+  // Values are read from the page, so they are always the ones in use.
+  for (const el of document.querySelectorAll('[data-value]')) el.textContent = getComputedStyle(el).getPropertyValue(el.dataset.value).trim().toUpperCase();
+</script>
+</body>
+</html>

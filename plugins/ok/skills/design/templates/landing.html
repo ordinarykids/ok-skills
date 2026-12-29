@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-look="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night School</title>
+<meta name="description" content="Ten Tuesday evenings of drawing by hand, in one room over a bus garage.">
+<link rel="stylesheet" href="_ok/ok.tokens.css">
+<link rel="stylesheet" href="_ok/ok.css">
+<script src="_ok/ok.geometry.js"></script>
+<script src="_ok/ok.notation.js"></script>
+<script src="_ok/ok.motion.js"></script>
+<style>
+  main > section { margin-top: clamp(80px, 10vw, 152px); }
+  .big { font-size: clamp(36px, 4.8vw, 72px); font-weight: var(--ok-weight-strong); line-height: 0.96; letter-spacing: -0.055em; max-width: 13em; }
+  .first { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ok-space-6); padding-top: var(--ok-space-5); }
+  .first h1 { grid-column: 1 / -1; font-size: clamp(52px, 11.4vw, 176px); font-weight: var(--ok-weight-strong); line-height: 0.9; letter-spacing: -0.065em; padding-bottom: 0.06em; }
+  .first h1 > span { display: block; }
+  .first .words { grid-column: 1 / span 4; display: grid; align-content: space-between; justify-items: start; gap: var(--ok-space-8); }
+  .first .ok-media { grid-column: 5 / -1; --ratio: 12 / 5; }
+  #line { min-height: 6.7em; }
+  .weeks { display: grid; grid-template-columns: 5fr 7fr; gap: var(--ok-space-10); }
+  .figure { display: grid; grid-template-columns: 7fr 4fr; gap: var(--ok-space-16); align-items: end; }
+  @media (max-width: 759px) {
+    .first .words, .first .ok-media { grid-column: 1 / -1; } #line { min-height: 5.3em; } .first .ok-media { grid-row: 2; --ratio: 4 / 3; }
+    .weeks, .figure { grid-template-columns: minmax(0, 1fr); gap: var(--ok-space-8); }
+  }
+</style>
+</head>
+<body id="top">
+<!-- Replace: the name and at most three places, all of which exist. -->
+<header class="ok-nav" data-ok="nav"><div class="ok-wrap">
+  <a class="ok-nav__mark" href="#top">Night School</a>
+  <nav aria-label="Main"><a href="#term">The term</a><a href="#work">Work</a><a href="#join">Join</a></nav>
+</div></header>
+
+<main class="ok-wrap">
+  <!-- Replace: a headline of two lines, the second of which changes. The largest type on the page by far. -->
+  <div class="first">
+    <h1><span>Tuesdays, in</span><span id="noun">straight lines.</span></h1>
+    <div class="words"><p class="ok-lede" id="line" aria-live="polite">Ten evenings of drawing by hand, in one room over a bus garage. Nobody is asked to draw a horse.</p><a class="ok-button" href="#join">Take a seat</a></div>
+    <div class="ok-media"><canvas id="form" data-ok="geometry" data-ok-moment data-show="lens" role="img" aria-label="The subject of the week you choose, drawn in lines and flat shapes"></canvas></div>
+  </div>
+  <!-- Replace: three to six real choices. Each changes the drawing, the word and the line. -->
+  <div class="ok-picks" id="picks" data-ok="picks" role="group" aria-label="Choose a week" style="--count: 5; margin-top: var(--ok-space-6)">
+    <button type="button" aria-pressed="true"><b>Lines</b><small>Weeks 1 and 2</small></button>
+    <button type="button" aria-pressed="false"><b>Circles</b><small>Weeks 3 and 4</small></button>
+    <button type="button" aria-pressed="false"><b>Corners</b><small>Weeks 5 and 6</small></button>
+    <button type="button" aria-pressed="false"><b>Depth</b><small>Weeks 7 to 9</small></button>
+    <button type="button" aria-pressed="false"><b>Nothing</b><small>Week 10</small></button>
+  </div>
+
+  <!-- Replace: what someone needs to read before they decide. Set as text, not as cards. -->
+  <section class="weeks" id="term">
+    <h2 class="big">You will be slow, and then you will not</h2>
+    <div class="ok-prose">
+      <p>The first evening is spent on one line. You draw it from the left edge of the sheet to the right, look at it, and draw it again underneath. By nine o’clock there are about two hundred, and the last forty are straight.</p>
+      <p>Everything after that is the same line, bent. A circle is a line that comes home. A corner is two of them that disagree. Depth is three sets of parallel lines and some nerve.</p>
+      <p>We supply the paper, the pencils and the tables. The buses leave from downstairs until midnight.</p>
+    </div>
+  </section>
+
+  <!-- Replace: a figure that is worked out, if the subject has something to measure. Otherwise take it out. -->
+  <section class="figure">
+    <figure><div class="ok-plate" id="pair" data-ok="plate" data-show="embrace"></div></figure>
+    <div class="ok-stack" style="--gap: var(--ok-space-4)"><h2 class="ok-heading-l">Week 4, question 2</h2><p>Two circles of radius 1 share an area of <span data-fact="pair.shared"></span>. Slide the marked centre until they share nothing. How far apart are they?</p><p class="ok-note">Most people answer before they move it.</p></div>
+  </section>
+
+  <!-- Replace: pictures of real work. A supplied photograph goes in the same place as a canvas. -->
+  <section id="work">
+    <div class="ok-head"><h2 class="big">Left on the tables</h2><p style="max-width: 22em">Four sheets from last term. They can be collected on any Tuesday.</p></div>
+    <div class="ok-mosaic">
+      <article class="ok-tile"><div class="ok-media" style="--ratio: 3 / 2"><canvas data-ok="geometry" data-show="scales" aria-hidden="true"></canvas></div><p class="ok-eyebrow"><span>Week 3</span><span>Ink on cartridge</span></p><h3>Half circles, all on their backs</h3></article>
+      <article class="ok-tile"><div class="ok-media" style="--ratio: 4 / 5"><canvas data-ok="geometry" data-show="balusters" aria-hidden="true"></canvas></div><p class="ok-eyebrow"><span>Week 6</span><span>Cut paper</span></p><h3>Six columns or seven gaps</h3></article>
+      <article class="ok-tile"><div class="ok-media" style="--ratio: 4 / 5"><canvas data-ok="geometry" data-show="tumble" data-weight="1.8" aria-hidden="true"></canvas></div><p class="ok-eyebrow"><span>Week 8</span><span>Pencil, inked later</span></p><h3>A heap, or a ceiling</h3></article>
+      <article class="ok-tile"><div class="ok-media" style="--ratio: 3 / 2"><canvas data-ok="geometry" data-show="relief" aria-hidden="true"></canvas></div><p class="ok-eyebrow"><span>Week 2</span><span>One line at a time</span></p><h3>Seventy lines that would not lie flat</h3></article>
+    </div>
+  </section>
+
+  <!-- Replace: the one action again, with everything needed to take it. -->
+  <section class="ok-well ok-surface-inverse" id="join">
+    <div class="ok-well__words"><h2 class="big">Twelve tables, and the lamp stays on</h2><form id="seat" class="ok-stack" style="--gap: var(--ok-space-4); width: 100%" novalidate><label class="ok-field"><span>Email</span><input type="email" autocomplete="email" aria-describedby="seat-note"><small id="seat-note">We write once, with the date of your first evening</small></label><button class="ok-button" type="submit">Take a seat</button></form></div>
+    <div class="ok-well__show"><canvas data-ok="geometry" data-show="fan" data-weight="1.8" aria-hidden="true"></canvas></div>
+  </section>
+
+  <section class="weeks">
+    <h2 class="big">Before you come</h2>
+    <div class="ok-folds">
+      <details class="ok-fold" open><summary>Do I need to be able to draw?</summary><div><p>No. It helps if you cannot, because there is less to undo.</p></div></details>
+      <details class="ok-fold"><summary>What if I miss a week?</summary><div><p>Come early on the next one. The room opens at six and the lines are still there.</p></div></details>
+      <details class="ok-fold"><summary>Can I bring someone?</summary><div><p>Yes, if they take a table. People who watch are given a pencil.</p></div></details>
+    </div>
+  </section>
+</main>
+
+<footer class="ok-footer" style="margin-top: clamp(80px, 10vw, 152px); border-top: 1px solid"><div class="ok-wrap">
+  <div class="ok-footer__places">
+    <p class="ok-lede" style="max-width: 16em">Tuesdays from half past six, until the pencils are blunt.</p>
+    <nav aria-labelledby="f1"><h2 id="f1">School</h2><ul><li><a href="#term">The term</a></li><li><a href="#work">Work</a></li><li><a href="#join">Join</a></li></ul></nav>
+    <div><h2>Find us</h2><p style="font-size: 15px; line-height: 1.4">Above the garage<br>Depot Road 4</p></div>
+  </div>
+  <p class="ok-fit ok-footer__name" data-ok="letters fit" style="font-weight: var(--ok-weight-strong)">Night School</p>
+</div></footer>
+
+<script>
+  const id = (name) => document.getElementById(name);
+  const field = OK.geometry(id('form'));
+  id('form').dataset.okReady = '';
+  // Each choice: a drawing by name, the end of the headline, and one sentence with a fact in it.
+  const weeks = [
+    ['lens', 'straight lines.', 'Ten evenings of drawing by hand, in one room over a bus garage. Nobody is asked to draw a horse.'],
+    ['trio', 'circles.', 'Freehand, from the shoulder. The first round one usually arrives in week four, by accident.'],
+    ['pinwheel', 'corners.', 'Two lines meet at ninety degrees or they do not. We check with a set square and say nothing.'],
+    ['vaults', 'depth.', 'Three directions, no vanishing point. The buildings stand up and nobody has to live in them.'],
+    ['void', 'nothing at all.', 'Fill the page with marks and leave out the thing itself. It is the hardest week and the quietest.'],
+  ];
+  id('picks').addEventListener('ok-pick', (e) => {
+    const [show, noun, line] = weeks[e.detail.index];
+    field.show(show);
+    OK.swap(id('noun'), noun);
+    id('line').textContent = line;
+  });
+  id('seat').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = e.target.querySelector('input'), wrong = !input.validity.valid || !input.value;
+    input.closest('.ok-field').toggleAttribute('data-invalid', wrong);
+    input.setAttribute('aria-invalid', wrong);
+    id('seat-note').textContent = wrong ? 'That address is missing something' : 'We write once, with the date of your first evening';
+    if (wrong) input.focus(); else { e.target.reset(); OK.toast('A table is yours'); }
+  });
+</script>
+</body>
+</html>

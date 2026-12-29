@@ -1,0 +1,15 @@
+{
+  "page": "../../../design/examples/flat-things/index.html",
+  "size": "1280x800",
+  "scale": 2,
+  "mark": ["#book", "#total"],
+  "steps": [
+    { "scroll": 860, "for": 0.1 },
+    { "wait": 3.5 },
+    { "scroll": "#book", "for": 1.2 },
+    { "tap": "Saturday", "at": 6.4 },
+    { "tap": "More", "at": 7.4667 },
+    { "tap": "More", "at": 8 },
+    { "wait": 1.6 }
+  ]
+}

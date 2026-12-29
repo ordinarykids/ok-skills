@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-look="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film</title>
+<link rel="stylesheet" href="_ok/ok.tokens.css">
+<link rel="stylesheet" href="_ok/ok.css">
+<link rel="stylesheet" href="_ok/ok.film.css">
+<script src="_ok/ok.dots.js"></script>
+<script src="_ok/ok.forms.js"></script>
+<script src="_ok/ok.geometry.js"></script>
+<script src="_ok/ok.marks.js"></script>
+<script src="_ok/ok.motion.js"></script>
+<script src="_ok/ok.film.js"></script>
+</head>
+<body>
+<script>
+  // Replace: the idea, in one sentence. "Everything the school teaches is one straight line, bent a little further each week."
+  OK.film({
+    beat: 18, // frames in a beat. 18 is 100 beats a minute, 15 is 120
+    size: [1920, 1080],
+    sound: { key: 'D', mood: 'major' },
+    shots: [
+      // Replace: what carries the film, close up, before anyone knows what it is. A drawing takes the room the words leave.
+      { name: 'one line', beats: 6, geometry: { show: 'lens', weight: 2.4 }, words: { say: 'Week one:|a line.', place: 'top left', in: 0.5 }, energy: 0 },
+      // Each shot does one thing to it. Several drawings in one shot take turns, on the beat.
+      { name: 'bent', beats: 9, geometry: { show: ['rings', 'shift', 'whirl'], every: 3, weight: 3 }, words: { say: 'Week *', swap: ['two.', 'three.', 'four.'], every: 3, place: 'bottom left', in: 0 }, energy: 1 },
+      // The turn: the ground changes, and the line has become something with a weight.
+      { name: 'built', beats: 7, ground: 'inverse', geometry: { show: 'vaults', weight: 2.4, draw: 3 }, words: { say: 'Week ten:|do not go in.', place: 'top left', in: 2 }, energy: 2 },
+      { name: 'all of them', beats: 6, ground: 'plain', cut: 'hard', mark: { show: ['nave', 'fold', 'tide', 'weir', 'trade', 'absent'], every: 1 }, energy: 2 },
+      // The line, alone and held. Then the name, and what it is.
+      { name: 'the line', beats: 3, cut: 'hard', words: { say: 'It was one line.', size: 'fill', place: 'middle left', in: 0, by: 'cut' }, energy: 0 },
+      { name: 'the end', beats: 6, geometry: { show: 'rule', weight: 2.4, box: [0, 0, 1, 0.62] }, words: [{ say: 'Night School', size: 'l', in: 0.5 }, { say: 'Drawing by hand, Tuesdays', size: 's', place: 'bottom right', in: 1.5 }], energy: 1 },
+    ],
+  });
+</script>
+</body>
+</html>

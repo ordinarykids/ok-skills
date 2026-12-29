@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-look="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion study</title>
+<link rel="stylesheet" href="_ok/ok.tokens.css">
+<link rel="stylesheet" href="_ok/ok.css">
+<script src="_ok/ok.dots.js"></script>
+<script src="_ok/ok.geometry.js"></script>
+<script src="_ok/ok.motion.js"></script>
+<style>
+  .stage { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; height: 100vh; height: 100svh; overflow: hidden; }
+  #field { position: absolute; inset: 0 0 0 28%; width: 72%; height: 100%; }
+  #headline { position: relative; grid-row: 2; font-weight: var(--ok-weight-strong); padding-bottom: var(--ok-space-6); }
+  #headline > span { display: block; perspective: 800px; clip-path: inset(-0.14em -1em -0.2em); }
+  #headline > span > span { display: block; }
+  .controls { position: relative; grid-row: 3; display: grid; grid-template-columns: 64px 1fr auto; gap: var(--ok-space-4); align-items: center; padding-block: var(--ok-space-4); }
+  .step { display: grid; grid-template-columns: 44px 36px 44px; align-items: center; margin-right: calc(-1 * var(--ok-space-3)); text-align: center; }
+  .step .ok-button { padding: 0; }
+  @media (max-width: 599px) { #field { inset: 0 0 auto; width: 100%; height: 62%; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <canvas id="field" data-ok-moment role="img" aria-label="Two sets of half rings. One slides along the other and the rings become a spiral"></canvas>
+  <!-- Replace: two or three words. Each outer span is a line. -->
+  <h1 class="ok-display-l ok-wrap" id="headline"><span><span>Off by</span></span> <span><span>one.</span></span></h1>
+  <div class="controls ok-wrap"><button class="ok-link" id="play" style="justify-self: start">Pause</button><input class="ok-range" id="scrub" type="range" min="0" max="239" value="0" aria-label="Frame"><div class="step">
+    <button class="ok-button ok-button--tertiary ok-button--small" id="back" aria-label="Back one frame"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor"/></svg></button>
+    <output class="ok-paragraph-s ok-secondary ok-numeric" id="frame" for="scrub" aria-live="off">0</output>
+    <button class="ok-button ok-button--tertiary ok-button--small" id="on" aria-label="On one frame"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor"/></svg></button>
+  </div></div>
+</main>
+<script>
+  const [field, play, scrub, readout, back, on] = ['field', 'play', 'scrub', 'frame', 'back', 'on'].map((id) => document.getElementById(id));
+  const lines = document.querySelectorAll('#headline > span > span');
+  document.querySelectorAll('#headline > span').forEach(OK.hang);
+  // Replace: the drawing this study is about. references/geometry.md has them all.
+  const still = 120; // the frame that reads best on its own
+  const engine = OKDots.engine();
+  const drawing = OK.geometry(field, { show: 'shift', weight: 2.4, play: 'off' });
+
+  // The whole stage is drawn from the frame number and nothing else. No clocks, no random numbers,
+  // no CSS transitions. That is what lets this page be scrubbed here and rendered to video later.
+  function draw(frame) {
+    drawing.seek(frame / okStudy.frames); // every arrangement loops from 0 to 1
+    lines.forEach((line, i) => {
+      const away = engine.roll(frame, i); // 1 is below its line, 0 is at rest, -1 has left over the top
+      line.style.transformOrigin = away > 0 ? 'center bottom' : 'center top';
+      line.style.transform = away ? `translateY(${away * 125}%) rotateX(${away * -55}deg)` : 'none';
+    });
+    scrub.value = readout.textContent = frame;
+  }
+
+  window.okStudy = {
+    fps: 30,
+    frames: 240,
+    seek(frame) {
+      now = ((Math.round(frame) % this.frames) + this.frames) % this.frames;
+      stop();
+      draw(now);
+    },
+    bare() { document.querySelector('.controls').style.display = 'none'; }, // for stills and film
+  };
+
+  let now = OK.reduced() ? still : 0;
+  let running = 0;
+  function start() {
+    const from = now;
+    const began = performance.now();
+    play.textContent = 'Pause';
+    running = requestAnimationFrame(function step(time) {
+      const next = (from + Math.floor((Math.max(0, time - began) / 1000) * okStudy.fps)) % okStudy.frames;
+      if (next !== now) draw((now = next));
+      running = requestAnimationFrame(step);
+    });
+  }
+  function stop() {
+    cancelAnimationFrame(running);
+    running = 0;
+    play.textContent = 'Play';
+  }
+  play.addEventListener('click', () => (running ? stop() : start()));
+  scrub.addEventListener('input', () => okStudy.seek(Number(scrub.value)));
+  back.addEventListener('click', () => okStudy.seek(now - 1));
+  on.addEventListener('click', () => okStudy.seek(now + 1));
+
+  draw(now);
+  if (OK.reduced()) stop();
+  else start();
+</script>
+</body>
+</html>

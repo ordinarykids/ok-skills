@@ -1,0 +1,24 @@
+<!doctype html><html lang="en" data-look="plain"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Parts</title>
+<link rel="stylesheet" href="../../system/dist/ok.tokens.css"><link rel="stylesheet" href="../../system/css/ok.css">
+<script src="../../system/js/ok.geometry.js"></script><script src="../../system/js/ok.motion.js"></script></head><body>
+<header class="ok-nav" data-ok="nav"><div class="ok-wrap"><a class="ok-nav__mark" href="#top">Name</a>
+<nav id="places" aria-label="Main"><a href="#one">One</a><a href="#two">Two</a></nav></div></header>
+<main class="ok-wrap ok-stack" id="top">
+<h1 class="ok-fit" data-ok="fit" id="fit">Southlight</h1>
+<section class="ok-carousel" data-ok="carousel" id="slides" aria-label="Rooms"><div class="ok-carousel__track">
+<article>One</article><article>Two</article><article>Three</article><article>Four</article><article>Five</article></div></section>
+<div class="ok-media" data-ok="frames" data-frames="logo.svg?1 logo.svg?2 logo.svg?3 logo.svg?4" id="frames" style="--ratio: 2 / 1; width: 400px"><img src="logo.svg?1" alt="A room"></div>
+<label class="ok-field"><span>Hour</span><input class="ok-range" type="range" min="0" max="3" value="0" id="hour" data-frames-for="#frames"></label>
+<div class="ok-compare" data-ok="compare" id="compare" style="--ratio: 2 / 1; width: 400px"><img src="logo.svg" alt="Before"><img src="logo.svg" alt="After"></div>
+<div class="ok-folds"><details class="ok-fold" id="fold"><summary>Question</summary><div><p>Answer</p></div></details></div>
+<div class="ok-menu" data-ok="menu" id="menu"><button class="ok-button" type="button">Sort</button><ul><li><button type="button">Newest</button></li><li><button type="button">Oldest</button></li></ul></div>
+<div class="ok-stepper" data-ok="stepper" id="stepper"><button type="button">Fewer</button><input type="number" min="1" max="3" value="2" aria-label="People"><button type="button">More</button></div>
+<div class="ok-follow" data-ok="follow" id="follow"><div class="ok-follow__stage"><img src="logo.svg" alt="1"><img src="logo.svg" alt="2"><img src="logo.svg" alt="3"></div>
+<ol><li style="min-height: 700px">First</li><li style="min-height: 700px">Second</li><li style="min-height: 700px">Third</li></ol></div>
+</main>
+<div style="display:grid;grid-template-columns:1fr;width:300px" id="narrow"><p class="ok-fit" data-ok="fit letters" id="narrowfit">Hanging</p></div>
+<div class="ok-prose" id="run"><p>One.</p><p>Two.</p><p class="ok-pull" id="plainpull">A line from the text.</p><p id="after">Three.</p><blockquote class="ok-pull" id="quoted">“Said.”</blockquote></div>
+<article class="ok-tile" id="tile"><div class="ok-media" style="--ratio: 3 / 2"><canvas data-ok="geometry" data-show="lens" id="tilecanvas"></canvas></div><h3><a href="#elsewhere" data-ok-open="#tilesheet" id="tilelink">Open</a></h3></article>
+<section class="ok-sheet" id="tilesheet" aria-label="More"><p>More</p></section>
+<div class="ok-footer__places"><div><h2 id="lastword">Write to us</h2></div><nav><h2 id="listname">Places</h2></nav></div>
+</body></html>

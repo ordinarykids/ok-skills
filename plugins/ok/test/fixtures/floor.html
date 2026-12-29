@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-look="annual">
+<head><meta charset="utf-8"><title>Floor</title>
+<link rel="icon" href="data:,">
+<style>html, body { margin: 0; background: #fff; } canvas { display: block; width: 800px; height: 450px; }</style>
+<script src="../../system/js/ok.geometry.js"></script>
+<script src="../../system/js/ok.marks.js"></script>
+<script src="../../system/js/ok.floor.js"></script>
+</head>
+<body><canvas width="800" height="450"></canvas>
+<script>
+  const canvas = document.querySelector('canvas'), pen = canvas.getContext('2d');
+  const scenes = {
+    plain: { parts: [{ name: 'one', at: [0, 0, 10, 3], front: 'The floor', back: { say: 'Except', on: 'ink' } }, { name: 'two', at: [0, 3, 10, 3], front: { say: 'is level', loose: 'level' }, back: { say: 'just here', on: 'ink' } }, { name: 'sun', at: [11, 1, 4, 4], round: true, axle: -28, front: { on: 'ink' }, back: { on: 'spot' } }, { name: 'doors', at: [10, 6, 6, 3], split: [6, 3], lid: true, under: ['star', { post: 'cross', tall: 1, on: 'spot' }, 'balls'] }],
+      plan: [{ at: 0.5, open: 'doors', for: 1.4, each: 0.05 }, { at: 1, turn: 'one' }, { at: 1.2, loosen: 'two' }, { at: 1.4, turn: 'sun', by: 0.44 }, { at: 1.6, burst: 'sun', count: 120 }] },
+    turned: { parts: [{ name: 'one', at: [0, 0, 10, 3], front: 'The floor', back: { say: 'Except', on: 'ink' } }], plan: [{ at: 0.1, turn: 'one' }] },
+    already: { parts: [{ name: 'one', at: [0, 0, 10, 3], front: { say: 'Except', on: 'ink' } }] },
+    page: { seams: false, parts: [{ name: 'page', at: [0, 0, 16, 9], split: [4, 3], front: { draw: 'rings', on: 'ground' }, back: { say: 'Other|side', on: 'ink' } }], plan: [{ at: 0.2, turn: 'page', each: 0.04, from: 'left' }] },
+    drop: { deep: 9, seams: false, parts: [{ name: 'page', at: [0, 0, 16, 9], split: [4, 3], front: 'Gone', shaft: 'one' }], lift: 'Next', plan: [{ at: 0.1, drop: 'page', each: 0.03 }, { at: 0.5, rise: true, over: 0.8 }] },
+  };
+  const floor = (name, more) => OKFloor.make({ colours: { ink: '#000000', ground: '#ffffff', accent: '#e1140a', spot: '#e1140a' }, ...scenes[name], ...more });
+  const see = async (f, t) => { await f.ready; pen.clearRect(0, 0, 800, 450); f.at(t); f.draw(pen, 0, 0, 800, 450); return pen.getImageData(0, 0, 800, 450).data; };
+  const apart = (a, b) => { let s = 0; for (let i = 0; i < a.length; i += 4) s += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]); return s / a.length * 4 / 3; };
+</script></body></html>

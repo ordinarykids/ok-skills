@@ -1,0 +1,31 @@
+// A pitch: what is wrong, what you saw that others missed, the idea, how it works, what it proves, what you ask for.
+// Every word here is invented. Keep the order that helps you, and replace the rest.
+globalThis.deck = {
+  name: 'Slow Post',
+  template: 'pitch',
+  slides: [
+    { layout: 'title', title: 'Nothing is late', body: 'A postal service that promises to take longer.', by: 'Slow Post\nJanuary 2027', draw: { show: 'lens', weight: 3 }, move: true,
+      notes: 'Let the drawing run for a moment before you speak. Slow Post, its island and its numbers are invented for this example.' },
+    { layout: 'line', title: 'We read a letter faster than we can answer it', draw: 'moire',
+      notes: 'The problem, in one breath. Ask who has a message they have been meaning to answer.' },
+    { layout: 'text', title: 'The day it waits is the day it is thought about', draw: 'rings',
+      body: ['A reply sent within the hour answers the last sentence. A reply sent on Thursday answers the letter.'],
+      notes: 'What we saw that the others missed: the wait is not the cost of the post. It is the product.' },
+    { layout: 'section', ground: 'accent', title: 'Send it\nby waiting', body: 'One stamp, one speed.', draw: { show: 'whirl', weight: 4 },
+      notes: 'The idea. Stop here until they have read it.' },
+    { layout: 'number', value: '4 days', title: 'is how long every letter takes, whatever the distance', body: 'Next door or the far side of the country, it arrives on the fifth morning.',
+      notes: 'The one promise. Everything else follows from it.' },
+    { layout: 'steps', title: 'How a letter spends its week', build: true,
+      items: [['Posted', 'Into a box that is emptied once, at noon.'], ['Held', 'Two nights in a drawer. You can still take it back.'], ['Carried', 'By a train that was going anyway.'], ['Read', 'At breakfast, on the fifth day.']],
+      notes: 'One press for each step. The second is the one people ask about.' },
+    { layout: 'chart', title: 'Half of the wait is in the drawer', bars: [['In the box', 12], ['In the drawer', 48], ['On the train', 9], ['On foot', 27]], unit: 'h', point: 2,
+      body: 'Ninety-six hours, of which half are spent doing nothing on purpose.',
+      notes: '12 + 48 + 9 + 27 = 96 hours, which is four days.' },
+    { layout: 'facts', title: 'What one island told us', items: [['318', 'letters posted in the first month'], ['41', 'taken back before they left'], ['0', 'complaints about the time it took']], note: 'An invented trial, for this example.',
+      notes: 'The proof. Say what 41 means: 13 in every 100 people changed their mind and were glad to.' },
+    { layout: 'quote', title: 'I wrote it on Monday and disagreed with it by Wednesday.', by: 'A sender who took theirs back',
+      notes: 'An invented quote. Use one somebody said, with their leave.' },
+    { layout: 'end', title: 'Give us one island', body: 'A year, 2,000 addresses, one train.', by: 'Decide by 1 March', draw: { show: 'rule', weight: 3 },
+      notes: 'The ask, with a size and a date. Leave it up during the questions.' },
+  ],
+};

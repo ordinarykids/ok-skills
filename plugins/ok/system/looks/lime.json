@@ -1,0 +1,53 @@
+{
+  "name": "lime",
+  "label": "Lime",
+  "color": {
+    "backgroundPrimary": "#E4FC51",
+    "backgroundSecondary": "#F5F2E9",
+    "backgroundInversePrimary": "#191A18",
+    "backgroundAccent": "#191A18",
+    "contentPrimary": "#191A18",
+    "contentSecondary": "#565E29",
+    "contentInversePrimary": "#E4FC51",
+    "contentOnAccent": "#E4FC51",
+    "borderOpaque": "#ADBF42",
+    "borderSelected": "#191A18",
+    "focus": "#191A18",
+    "data": [
+      "#EC392D",
+      "#69B5E0",
+      "#FFC72E",
+      "#84B845",
+      "#873C95"
+    ]
+  },
+  "type": {
+    "family": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "weightRegular": 400,
+    "weightMedium": 500,
+    "weightStrong": 500
+  },
+  "shape": {
+    "radiusAction": "40px",
+    "radiusField": "10px",
+    "radiusContainer": "0px",
+    "hairline": "1px"
+  },
+  "imagery": {
+    "style": "geometry",
+    "note": "Very large flat shapes in ink on lime."
+  },
+  "motion": {
+    "character": "loud",
+    "typeEnter": "line-roll"
+  },
+  "sound": {
+    "note": "Three-note pulse with weight. Lands on the cut."
+  },
+  "forbid": [
+    "shadow",
+    "gradient",
+    "glass",
+    "bevel"
+  ]
+}

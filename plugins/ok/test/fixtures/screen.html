@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Screen</title>
+<style>body{margin:0;font:24px Helvetica;background:#fff;height:1600px}#box{position:absolute;left:20px;top:200px;width:60px;height:60px;background:#111;transition:left .4s linear}#box.on{left:320px}button{position:absolute;left:300px;top:60px;width:160px;height:56px}#n{position:absolute;left:20px;top:60px}input{position:absolute;left:20px;top:320px;width:300px;font:inherit}</style>
+<div id="n">0</div><button>Go</button><div id="box"></div><input aria-label="Name"><input type="range" id="gauge" min="0" max="100" value="0" style="left:20px;top:400px;width:300px;margin:0" oninput="box.style.height = 20 + +this.value + 'px'"><a href="next.html" style="position:absolute;left:20px;top:500px">Next page</a><div id="late" hidden style="position:absolute;left:20px;top:440px;width:80px;height:20px"></div><p id="low" style="position:absolute;top:1200px">Low</p>
+<script>
+  let from; const tick = (t) => { from ??= t; n.textContent = Math.floor((t - from) / 100); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  document.querySelector('button').onclick = () => { box.classList.add('on'); late.hidden = false; };
+</script></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" data-look="annual">
+<head><meta charset="utf-8"><title>Floor film</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../system/dist/ok.tokens.css"><link rel="stylesheet" href="../../system/css/ok.css"><link rel="stylesheet" href="../../system/css/ok.film.css">
+<script src="../../system/js/ok.dots.js"></script><script src="../../system/js/ok.forms.js"></script><script src="../../system/js/ok.geometry.js"></script><script src="../../system/js/ok.marks.js"></script><script src="../../system/js/ok.motion.js"></script><script src="../../system/js/ok.floor.js"></script><script src="../../system/js/ok.film.js"></script>
+</head><body><script>
+const film = OK.film({ beat: 15, shots: [
+  { beats: 5, floor: { parts: [{ name: 'one', at: [0, 0, 10, 4], front: 'Level', back: { say: 'Except', on: 'ink' } }, { name: 'doors', at: [10, 0, 6, 4], split: [3, 2], lid: true, under: 'cross' }], plan: [{ at: 1, turn: 'one' }, { at: 2, open: 'doors', for: 2, each: 0.1 }] },
+    tall: { floor: { grid: [9, 16], parts: [{ name: 'one', at: [0, 0, 9, 4], front: 'Level' }] } } },
+  { beats: 4, ground: 'inverse', floor: { parts: [{ name: 'two', at: [2, 2, 12, 4], front: 'Night' }] }, words: 'Under it.' },
+] });
+</script></body></html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-look="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components</title>
+<link rel="stylesheet" href="../../system/dist/ok.tokens.css">
+<link rel="stylesheet" href="../../system/css/ok.css">
+</head>
+<body>
+<header class="ok-nav"><div class="ok-wrap">
+  <a class="ok-nav__mark" href="#">Tool Library</a>
+  <nav aria-label="Main"><a href="#" aria-current="page">Borrow</a><a href="#">Lend</a><a href="#">Members</a></nav>
+</div></header>
+<main class="ok-wrap ok-stack" style="--gap: var(--ok-space-16); padding-block: var(--ok-space-16)">
+  <section class="ok-grid" style="align-items: end">
+    <div style="--span: 8" class="ok-stack"><h1 class="ok-display-m">Project Zero</h1><p class="ok-paragraph-m ok-secondary">Borrow a drill on Friday. Bring it back on Monday.</p></div>
+    <div style="--span: 4" class="ok-actions ok-actions--end"><button class="ok-button">New loan</button></div>
+  </section>
+
+  <section class="ok-stack"><h2 class="ok-heading-xs">Actions</h2>
+    <div class="ok-actions">
+      <button class="ok-button">Reserve</button>
+      <button class="ok-button ok-button--secondary">Compare</button>
+      <button class="ok-button ok-button--tertiary">Not now</button>
+      <button class="ok-button ok-button--small">Small</button>
+      <button class="ok-button" disabled>Disabled</button>
+      <a class="ok-link" href="#">See every tool</a>
+    </div></section>
+
+  <section class="ok-stack"><h2 class="ok-heading-xs">Forms</h2>
+    <div class="ok-grid">
+      <label class="ok-field" style="--span: 4"><span>Name</span><input type="text" value="Rosa Marsh"><small>As it appears on your card</small></label>
+      <label class="ok-field" style="--span: 4" data-invalid><span>Return date</span><input type="text" value="31 February" aria-invalid="true"><small>That day does not exist</small></label>
+      <label class="ok-field" style="--span: 4"><span>Branch</span><span class="ok-select"><select><option>North street</option><option>Harbour</option></select></span></label>
+    </div>
+    <div class="ok-actions">
+      <label class="ok-search"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor"/><path d="M11 11l4 4" stroke="currentColor"/></svg><input type="search" placeholder="Search tools" aria-label="Search tools"></label>
+      <label class="ok-check"><input type="checkbox" checked><span>In stock</span></label>
+      <label class="ok-radio"><input type="radio" name="r" checked><span>Collect</span></label>
+      <label class="ok-radio"><input type="radio" name="r"><span>Deliver</span></label>
+      <label class="ok-toggle"><input type="checkbox" role="switch" checked><span>Remind me</span></label>
+    </div></section>
+
+  <section class="ok-stack"><h2 class="ok-heading-xs">Tabs</h2>
+    <div class="ok-tabs" data-ok="tabs"><div role="tablist" aria-label="Loans">
+      <button class="ok-tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Out now</button>
+      <button class="ok-tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Due back</button>
+      <button class="ok-tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">History</button>
+      <span class="ok-tabs__indicator" aria-hidden="true"></span></div></div></section>
+
+  <section class="ok-stack"><h2 class="ok-heading-xs">Rows</h2>
+    <div class="ok-list">
+      <a class="ok-row" href="#" style="--cols: 82px 1fr 22% 15% 16px"><span class="ok-secondary" data-narrow="hide">T-104</span><span>Cordless drill</span><span data-narrow="hide">Rosa Marsh</span><span class="ok-status" data-state="done">Returned</span><span class="ok-row__chevron" aria-hidden="true"></span></a>
+      <a class="ok-row" href="#" style="--cols: 82px 1fr 22% 15% 16px"><span class="ok-secondary" data-narrow="hide">T-208</span><span>Tile cutter</span><span data-narrow="hide">Ade Bello</span><span class="ok-status" data-state="review">Due today</span><span class="ok-row__chevron" aria-hidden="true"></span></a>
+      <a class="ok-row" href="#" style="--cols: 82px 1fr 22% 15% 16px"><span class="ok-secondary" data-narrow="hide">T-311</span><span>Extension ladder</span><span data-narrow="hide">Kim Osei</span><span class="ok-status" data-state="backlog">Reserved</span><span class="ok-row__chevron" aria-hidden="true"></span></a>
+    </div>
+    <div class="ok-table" tabindex="0" role="region" aria-label="Loans this week"><table>
+      <thead><tr><th>Tool</th><th>Borrower</th><th>Branch</th><th>Taken</th><th>Due back</th><th>Condition</th></tr></thead>
+      <tbody><tr><td>Orbital sander</td><td>Rosa Marsh</td><td>North street</td><td>12 May</td><td>15 May</td><td>Good</td></tr>
+      <tr><td>Post hole digger</td><td>Ade Bello</td><td>Harbour</td><td>13 May</td><td>16 May</td><td>Worn handle</td></tr></tbody></table></div>
+    <div class="ok-actions"><span class="ok-tag">Garden</span><span class="ok-tag">Power tools</span></div></section>
+
+  <hr class="ok-rule">
+
+  <section class="ok-stack"><h2 class="ok-heading-xs">Containers and feedback</h2>
+    <div class="ok-grid">
+      <article class="ok-card ok-stack" style="--span: 4"><h3 class="ok-heading-xs">Saturday repair table</h3><p class="ok-paragraph-s ok-secondary">Bring one broken thing. Leave with it working.</p></article>
+      <article class="ok-card ok-surface-accent ok-stack" style="--span: 4"><h3 class="ok-heading-xs">First loan</h3><p class="ok-paragraph-s ok-secondary">Take any hand tool home today.</p><div class="ok-actions"><button class="ok-button">Choose a tool</button></div></article>
+      <article class="ok-card ok-surface-inverse ok-stack" style="--span: 4"><h3 class="ok-heading-xs">Members</h3><p class="ok-paragraph-s ok-secondary">Two keys, one shed.</p><div class="ok-actions"><button class="ok-button ok-button--secondary">Join</button></div></article>
+    </div>
+    <div class="ok-progress" role="progressbar" aria-label="Shelf restock" aria-valuenow="62" style="--value: 62%"><span></span></div>
+    <div class="ok-stack" aria-busy="true" style="--gap: var(--ok-space-2)"><div class="ok-skeleton"></div><div class="ok-skeleton" style="width: 60%"></div></div>
+    <div class="ok-empty"><h3 class="ok-heading-xs">Nothing on loan</h3><p class="ok-paragraph-s ok-secondary">Reserve a tool and it shows up here.</p></div>
+    <span class="ok-tooltip"><button class="ok-button ok-button--secondary" aria-describedby="tip">Condition</button><span role="tooltip" id="tip">Checked on return</span></span>
+    <div class="ok-toast" role="status" style="position: static">Loan saved</div>
+    <aside class="ok-sheet ok-stack"><h3 class="ok-heading-s">Reserve a tool</h3><p>Pick a day to collect.</p></aside>
+    <div class="ok-modal ok-stack"><h3 class="ok-heading-s">Return the ladder?</h3><p>It goes back on the shelf today.</p></div>
+  </section>
+
+  <section class="ok-stack" id="long"><h2 class="ok-display-s">Donaudampfschifffahrtselektrizitätenhaupt</h2>
+    <button class="ok-button">Send this very long reservation to everyone at North street</button></section>
+</main>
+<section data-look="ink" id="nested"><div class="ok-wrap ok-stack" style="padding-block: var(--ok-space-12)"><h2 class="ok-heading-l">Nested in Ink</h2><p class="ok-secondary">The same parts on another ground.</p><div class="ok-actions"><button class="ok-button">Reserve</button></div></div></section>
+</body></html>

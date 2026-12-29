@@ -1,0 +1,54 @@
+{
+  "name": "plain",
+  "label": "Plain",
+  "color": {
+    "backgroundPrimary": "#FFFFFF",
+    "backgroundSecondary": "#F3F3F3",
+    "backgroundInversePrimary": "#000000",
+    "backgroundAccent": "#276EF1",
+    "contentPrimary": "#000000",
+    "contentSecondary": "#5E5E5E",
+    "contentInversePrimary": "#FFFFFF",
+    "contentOnAccent": "#FFFFFF",
+    "borderOpaque": "#E2E2E2",
+    "borderSelected": "#000000",
+    "focus": "#276EF1",
+    "data": [
+      "#EC392D",
+      "#69B5E0",
+      "#FFC72E",
+      "#84B845",
+      "#873C95"
+    ]
+  },
+  "type": {
+    "family": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "weightRegular": 400,
+    "weightMedium": 500,
+    "weightStrong": 500,
+    "reading": "Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, serif"
+  },
+  "shape": {
+    "radiusAction": "8px",
+    "radiusField": "8px",
+    "radiusContainer": "12px",
+    "hairline": "1px"
+  },
+  "imagery": {
+    "style": "geometry",
+    "note": "Base’s own black on white, with one blue. Flat shapes and line work."
+  },
+  "motion": {
+    "character": "quiet",
+    "typeEnter": "line-roll"
+  },
+  "sound": {
+    "note": "Sparse tonal pulse."
+  },
+  "forbid": [
+    "shadow",
+    "gradient",
+    "glass",
+    "bevel"
+  ]
+}

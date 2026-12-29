@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" data-look="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Steps</title>
+<link rel="stylesheet" href="../../system/dist/ok.tokens.css"><link rel="stylesheet" href="../../system/css/ok.css">
+<script src="../../system/js/ok.motion.js"></script></head><body>
+<main class="ok-wrap" data-ok="steps">
+  <canvas id="stage" width="10" height="10"></canvas>
+  <section data-step="train"><h1>Choose a train</h1><div style="height: 1600px"></div><a id="on" class="ok-button" href="#bed">Choose a bed</a></section>
+  <section data-step="bed"><h1>Choose a bed</h1><div data-ok="arrive"><p id="late">Late</p></div><label class="ok-toggle"><input type="checkbox" role="switch" disabled><span>Off</span></label></section>
+  <section data-step="done"><p>No heading here</p></section>
+  <div class="ok-foot"><span id="sum">72.00</span><a class="ok-button" href="#done">Pay</a></div>
+</main>
+<div class="ok-picks" id="press" data-ok="picks" data-by="press" role="group" aria-label="Beds"><button aria-pressed="true"><b>One</b></button><button aria-pressed="false"><b>Two</b></button></div>
+</body></html>

@@ -1,0 +1,53 @@
+{
+  "name": "bad",
+  "label": "Bad",
+  "color": {
+    "backgroundPrimary": "#FAF9F6",
+    "backgroundSecondary": "#EFEEE9",
+    "backgroundInversePrimary": "#181816",
+    "backgroundAccent": "#E4FC51",
+    "contentPrimary": "#181816",
+    "contentSecondary": "#B9B9B4",
+    "contentInversePrimary": "#FAF9F6",
+    "contentOnAccent": "#191A18",
+    "borderOpaque": "#DDDDD7",
+    "borderSelected": "#181816",
+    "focus": "#181816",
+    "data": [
+      "#EC392D",
+      "#69B5E0",
+      "#FFC72E",
+      "#84B845",
+      "#873C95"
+    ]
+  },
+  "type": {
+    "family": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "weightRegular": 400,
+    "weightMedium": 500,
+    "weightStrong": 500
+  },
+  "shape": {
+    "radiusAction": "40px",
+    "radiusField": "10px",
+    "radiusContainer": "0px",
+    "hairline": "1px"
+  },
+  "imagery": {
+    "style": "dot-field",
+    "note": "Fields of moving dots. One study per surface."
+  },
+  "motion": {
+    "character": "quiet",
+    "typeEnter": "line-roll"
+  },
+  "sound": {
+    "note": "Sparse tonal pulse."
+  },
+  "forbid": [
+    "shadow",
+    "gradient",
+    "glass",
+    "bevel"
+  ]
+}

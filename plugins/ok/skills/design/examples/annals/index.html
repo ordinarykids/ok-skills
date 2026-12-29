@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-look="annual">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annals of Impossible Building</title>
+<meta name="description" content="On stairs that only go up, and five other buildings that hold together on paper.">
+<link rel="stylesheet" href="../../../../system/dist/ok.tokens.css"><link rel="stylesheet" href="../../../../system/css/ok.css">
+<script src="../../../../system/js/ok.geometry.js"></script><script src="../../../../system/js/ok.notation.js"></script><script src="../../../../system/js/ok.marks.js"></script><script src="../../../../system/js/ok.motion.js"></script>
+<style>
+  body { font-size: 15px; line-height: 1.42; letter-spacing: -0.008em; }
+  .sheet { width: min(100% - 2 * var(--ok-gutter), 1500px); margin-inline: auto; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; }
+  .top { padding-block: 14px 10px; border-bottom: 1px solid; align-items: baseline; }
+  .top > * { grid-column: span 3; } .top nav { display: flex; gap: 18px; justify-content: flex-end; }
+  .top a:hover { text-decoration: underline; text-decoration-color: var(--ok-spot); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  h1 { grid-column: 1 / -1; margin: 0.18em 0 0.24em -0.05em; font-size: clamp(60px, 14.1vw, 226px); font-weight: var(--ok-weight-strong); line-height: 0.8; letter-spacing: -0.07em; }
+  .by { grid-column: 1 / span 3; } .abstract { grid-column: 4 / span 6; font-size: clamp(21px, 1.9vw, 28px); line-height: 1.18; letter-spacing: -0.03em; font-weight: 500; }
+  .rev { grid-column: 10 / span 3; }
+  section { margin-top: 72px; padding-top: 10px; border-top: 1px solid; }
+  h2 { grid-column: 1 / span 3; font-size: 28px; line-height: 1.02; letter-spacing: -0.045em; font-weight: var(--ok-weight-strong); }
+  h2 span { display: block; }
+  .text { grid-column: 4 / -1; columns: 3; column-gap: 20px; }
+  .text p + p { text-indent: 1.4em; } .text p, .note { hyphens: auto; } .text .set { text-indent: 0 !important; }
+  .note { font-size: 12.5px; line-height: 1.38; letter-spacing: 0; }
+  .fig { grid-column: 4 / -1; margin-top: 28px; } .fig.wide { grid-column: 1 / -1; }
+  .cap { grid-column: 1 / span 3; margin-top: 28px; } .cap strong, th { font-weight: var(--ok-weight-strong); }
+  .live { margin-top: 16px; border-top: 1px solid; } .live div { display: flex; justify-content: space-between; gap: 12px; padding-block: 5px; border-bottom: 1px solid; font-variant-numeric: tabular-nums; }
+  .live dd { font-weight: var(--ok-weight-strong); }
+  math { font-size: 1.12em; } .ok-sums { margin-block: 0.8em; break-inside: avoid; } .ok-sums > :nth-child(2n) { color: inherit; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.2; font-variant-numeric: tabular-nums; } th, td { padding: 4px 0; text-align: right; border-bottom: 1px solid; } th:first-child, td:first-child { text-align: left; } thead th { border-top: 1px solid; vertical-align: bottom; }
+  tr[data-now] { background: var(--ok-spot); color: #fff; } tr[data-now] td:first-child { box-shadow: none; padding-left: 6px; } tr[data-now] td:last-child { padding-right: 6px; }
+  sup { font-size: 0.72em; line-height: 0; }
+  .marks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 26px; border-left: 1px solid; border-top: 1px solid; }
+  .marks button { display: grid; grid-template-rows: 1fr auto; gap: 12px; padding: 0; border: 0; border-right: 1px solid; border-bottom: 1px solid; background: var(--ok-background-primary); color: var(--ok-content-primary); text-align: left; font-size: 11.5px; line-height: 1.25; letter-spacing: 0; cursor: pointer; }
+  .marks button > span:last-child { display: grid; grid-template-columns: 2.4em 1fr; padding: 0 8px 8px; min-height: 4.6em; } .marks b { font-weight: var(--ok-weight-strong); } .marks em { grid-column: 2; font-style: normal; font-variant-numeric: tabular-nums; align-self: end; }
+  .marks svg { display: block; width: 100%; } .marks [data-part=construction] { stroke-dasharray: none; opacity: 0; transition: opacity 180ms; } .marks [aria-pressed=true] [data-part=construction] { opacity: 1; } .marks [data-part=mark] { transition: opacity 180ms; } .marks [aria-pressed=true] [data-part=mark] { opacity: 0.16; }
+  @media (hover: hover) { .marks button:hover { --ok-content-primary: #fff; --ok-background-primary: #000; } }
+  .marks button:focus-visible { outline-offset: -3px; z-index: 1; }
+  math { font-family: 'STIX Two Math', 'Cambria Math', math; }
+  .refs { grid-column: 4 / -1; columns: 3; column-gap: 20px; } .refs li { display: grid; grid-template-columns: 2em 1fr; break-inside: avoid; margin-bottom: 8px; }
+  footer { margin-top: 72px; padding-block: 10px 18px; border-top: 1px solid; }
+  @media (max-width: 1099px) { .text, .refs { columns: 2; } .marks { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 759px) {
+    .grid > * { grid-column: 1 / -1 !important; } .top nav { justify-content: flex-start; } .text, .refs { columns: 1; } .marks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    h2 { margin-bottom: 16px; } .abstract { margin-block: 18px; } .by { display: grid; } section { margin-top: 52px; } .cap { order: 1; margin-top: 16px; } .top > p:nth-child(2), .top > p:nth-child(3) { display: none; }
+    .marks button { font-size: 11px; } .marks button > span:last-child { grid-template-columns: 1fr; } .marks em { grid-column: 1; } .top a { padding-block: 12px; }
+  }
+</style>
+</head>
+<body>
+<header class="sheet grid top">
+  <p><strong>Annals of Impossible Building</strong></p><p>Volume 12, number 3</p><p>Six figures, one table, forty marks</p>
+  <nav aria-label="Sections"><a href="#stairs">Figures</a><a href="#register">Marks</a><a href="#references">References</a></nav>
+</header>
+<main class="sheet">
+  <div class="grid">
+    <h1>On stairs that only go up</h1>
+    <p class="by">Department of Rooms That Cannot Be Entered, second floor, above the fourth</p>
+    <p class="abstract">We describe a staircase of fourteen steps on which a person climbs without end and gains no height. We show that nothing is wrong with it. The error, which is 3.4641 units long, points directly at the reader.</p>
+    <p class="rev note">Received in March, returned in April, received again in March. The figures are drawn to scale. Red is reserved for what was measured. The large red circles can be moved, and the text will correct itself.</p>
+  </div>
+
+  <section class="grid" id="stairs">
+    <h2><span>1</span>The staircase</h2>
+    <div class="text">
+      <p>A staircase is built round a court. It has <a href="#fig1" data-part="fig1.steps">fourteen steps</a>. Each is higher than the one before it by the same <a href="#fig1" data-part="fig1.h">rise</a>, <i>h</i>, and as long as the same <a href="#fig1" data-part="fig1.u">tread</a>, <i>u</i>. A person who climbs all fourteen has risen by 14<i>h</i> and is standing <a href="#fig1" data-part="fig1.join">where they began</a>.<sup>1</sup></p>
+      <p>Let the sides have 3, 2, 5 and 4 steps, taken in the order of climbing. On the sheet, one tread towards the reader lowers a point by <i>u</i>/2, whichever way the side runs. Two more treads are walked towards the reader than away from them on each axis, so that a full circuit lowers the point by</p>
+      <div class="ok-sums set"><math><mrow><mo>(</mo><mn>5</mn><mo>−</mo><mn>3</mn><mo>)</mo><mfrac><mi>u</mi><mn>2</mn></mfrac><mo>+</mo><mo>(</mo><mn>4</mn><mo>−</mo><mn>2</mn><mo>)</mo><mfrac><mi>u</mi><mn>2</mn></mfrac><mo>=</mo><mn>2</mn><mi>u</mi></mrow></math><span>(1)</span></div>
+      <p class="set">while the climbing raises it by 14<i>h</i>. The drawing closes when the two are equal:</p>
+      <div class="ok-sums set"><math><mrow><mi>h</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>u</mi></mrow><mn>14</mn></mfrac><mo>=</mo><mn>0.1429</mn><mspace width="0.2em"/><mi>u</mi></mrow></math><span>(2)</span></div>
+      <p class="set">This is the only rise at which the staircase can be drawn, and the only one at which it cannot be built.</p>
+      <p>The plan does not meet itself. It misses by two treads along, two treads across and two treads up, a distance of 2√3 <i>u</i> or 3.4641 <i>u</i>. The gap lies exactly along the line of sight. The reader is therefore the one person who is unable to see it, and we ask them not to move.<sup>2</sup></p>
+    </div>
+    <div class="cap">
+      <p class="note"><strong>Fig. 1</strong> Staircase, continuous. Move the red step.</p>
+      <dl class="live"><div><dt>Steps climbed</dt><dd data-fact="fig1.k">9</dd></div><div><dt>Height climbed, in <i>u</i></dt><dd data-fact="fig1.climbed">1.2857</dd></div><div><dt>Circuits completed</dt><dd data-fact="fig1.circuits">0</dd></div><div><dt>Standing on step</dt><dd data-fact="fig1.on">10</dd></div><div><dt>Height gained by completing a circuit, on the sheet</dt><dd data-fact="fig1.above">0.0000</dd></div></dl>
+      <table style="margin-top:28px"><caption class="note" style="text-align:left;padding-bottom:6px"><strong>Table 1</strong> Every step, with its height in the building and its height on the sheet</caption><thead><tr><th>Step</th><th><i>x</i></th><th><i>y</i></th><th>Building</th><th>Sheet</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div class="fig" style="align-self:center"><div class="ok-plate" id="fig1" data-ok="plate" data-show="ascent"></div></div>
+  </section>
+
+  <section class="grid" id="triangle">
+    <h2><span>2</span>A triangle with three right angles</h2>
+    <div class="text">
+      <p>Three bars of square section are joined end to end. Each meets the next at a right angle, which may be confirmed <a href="#fig2" data-part="fig2.angle">at the corners</a> with a set square, one corner at a time. The third bar arrives where the first began. The figure is closed, has three sides, and is a triangle.</p>
+      <p>The angles of a triangle come to 180°. The angles of this one come to</p>
+      <div class="ok-sums set"><math><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>90°</mn><mo>+</mo><mn>90°</mn><mo>+</mo><mn>90°</mn><mo>=</mo><mn>270°</mn></mrow></math><span>(3)</span></div>
+      <p class="set">leaving a surplus of 90°, or one right angle, which has not been located. It is not at <i>A</i>, <i>B</i> or <i>C</i>, where the angles are correct.</p>
+      <p>The <a href="#fig2" data-part="fig2.b">bar</a> may be made thicker or thinner. The <a href="#fig2" data-part="fig2.c">hole</a> gives up six thicknesses for every one the bar takes, since <i>c</i> = <i>a</i> − 6<i>b</i>. At present this is 9.00 − 6 × <span data-fact="fig2.b">1.00</span> = <span data-fact="fig2.c">3.00</span>. The surplus stays where it is.</p>
+    </div>
+    <p class="cap note"><strong>Fig. 2</strong> Triangle, orthogonal. The outer side is nine units. Move the corner of the hole.</p>
+    <div class="fig"><div class="ok-plate" id="fig2" data-ok="plate" data-show="tribar"></div></div>
+  </section>
+
+  <section class="grid" id="embrace">
+    <h2><span>3</span>Two bodies in an embrace</h2>
+    <div class="text">
+      <p>Two equal circles are brought together. What they <a href="#fig3" data-part="fig3.S">share</a> belongs to both, and for that reason is drawn in neither. We ask how close they must come before as much is lost as is <a href="#fig3" data-part="fig3.A">kept</a>.</p>
+      <p>Let the radius be 1 and the <a href="#fig3" data-part="fig3.d">distance between the centres</a> <i>d</i>. The shared part is</p>
+      <div class="ok-sums set"><math><mrow><mi>S</mi><mo>=</mo><mn>2</mn><mi>θ</mi><mo>−</mo><mi>d</mi><mspace width="0.1em"/><mi>sin</mi><mspace width="0.1em"/><mi>θ</mi><mo>,</mo><mspace width="0.6em"/><mi>cos</mi><mspace width="0.1em"/><mi>θ</mi><mo>=</mo><mfrac><mi>d</mi><mn>2</mn></mfrac></mrow></math><span>(4)</span></div>
+      <p class="set">and what is kept is 2π − 2<i>S</i>. The two are equal at one distance only, 0.5299. There each is 2.0944, a third of what the circles were when apart. Closer than this, the pair consists mostly of its own absence.</p>
+      <p>At the distance now shown, <span data-fact="fig3.d">0.5299</span>, the angle <a href="#fig3" data-part="fig3.angle"><i>θ</i></a> is <span data-fact="fig3.angle">74.64°</span>, and <span data-fact="fig3.part">50.0%</span> of the figure is not there.</p>
+    </div>
+    <div class="cap"><p class="note"><strong>Fig. 3</strong> Embrace. Move the second centre. It rests where the parts are equal.</p>
+      <dl class="live"><div><dt>Shared, <i>S</i></dt><dd data-fact="fig3.shared">2.0944</dd></div><div><dt>Kept, <i>K</i><sub>1</sub> + <i>K</i><sub>2</sub></dt><dd data-fact="fig3.kept">2.0944</dd></div><div><dt>Comparison, <i>S</i> to <i>K</i></dt><dd data-fact="fig3.same">=</dd></div></dl></div>
+    <div class="fig"><div class="ok-plate" id="fig3" data-ok="plate" data-show="embrace"></div></div>
+  </section>
+
+  <section class="grid" id="column">
+    <h2><span>4</span>The column and the lack of one</h2>
+    <div class="text">
+      <p>In a row of columns the eye counts what is black. We counted both. At any height the width of a <a href="#fig4" data-part="fig4.solid">column</a>, <i>s</i>, and the width of the <a href="#fig4" data-part="fig4.gap">gap</a> beside it, <i>g</i>, come to exactly 1. Where the column gives way, the gap takes up the difference.</p>
+      <p>Moreover <i>g</i>(<i>y</i>) = <i>s</i>(−<i>y</i>). The gap, turned upside down, is a column of the same order, with the same neck and the same foot. The row therefore holds up two roofs, one of which is the floor.</p>
+      <p>We recommend that contractors be paid for one or the other.<sup>3</sup></p>
+    </div>
+    <p class="cap note"><strong>Fig. 4</strong> Colonnade <i>K</i> and colonnade <i>K</i>′. Move the section up and down. Here <i>s</i> = <span data-fact="fig4.solid">0.500</span> and <i>g</i> = <span data-fact="fig4.gap">0.500</span>.</p>
+    <div class="fig"><div class="ok-plate" id="fig4" data-ok="plate" data-show="column"></div></div>
+  </section>
+
+  <section class="grid" id="room">
+    <h2><span>5</span>A room with three floors, none above another</h2>
+    <div class="text">
+      <p>The floor of this room is a wall to the people on the left wall, for whom the right wall is a ceiling at an angle. Each party has been given its own flight of steps and has made no complaint.</p>
+      <p>On the sheet <a href="#fig5" data-part="fig5.g">the three directions of falling</a> are equal in length and 120° apart. Laid end to end, <a href="#fig5" data-part="fig5.sum">they close</a>:</p>
+      <div class="ok-sums set"><math><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>+</mo><msub><mi>g</mi><mn>2</mn></msub><mo>+</mo><msub><mi>g</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn></mrow></math><span>(5)</span></div>
+      <p class="set">It follows that on average nobody falls.</p>
+    </div>
+    <p class="cap note"><strong>Fig. 5</strong> Room, occupied. The furniture has been left out, as no agreement could be reached.</p>
+    <div class="fig"><div class="ok-plate" id="fig5" data-ok="plate" data-show="gravity"></div></div>
+  </section>
+
+  <section class="grid" id="cube">
+    <h2><span>6</span>The far corner</h2>
+    <div class="text">
+      <p>A cube is made of twelve bars. The upright at the <a href="#fig6" data-part="fig6.P">far corner</a> passes in front of the near one. Asked which of the two is nearer, none of the bars in contact with it gave an answer.</p>
+      <p>We take the view that the cube is sound and that nearness is at fault. Removing nearness from the drawing leaves it unchanged, since there was none in it: the sheet is flat.</p>
+    </div>
+    <p class="cap note"><strong>Fig. 6</strong> Cube, from the front and from behind.</p>
+    <div class="fig"><div class="ok-plate" id="fig6" data-ok="plate" data-show="cube"></div></div>
+  </section>
+
+  <section class="grid" id="register">
+    <h2>Register of marks</h2>
+    <p class="text" style="columns:auto;max-width:34em">Forty marks were entered this year. Beside each is the share of its square that is black, counted from the drawing. Press a mark to see what it was constructed from.</p>
+    <div class="marks" id="marks"></div>
+  </section>
+
+  <section class="grid" id="references">
+    <h2>Notes and references</h2>
+    <ol class="refs note">
+      <li><span>1</span><span>The person was not consulted. They are still climbing.</span></li>
+      <li><span>2</span><span>If the reader has already moved, see Fig. 1 from where they were.</span></li>
+      <li><span>3</span><span>This has since been tried. Both sent an invoice.</span></li>
+      <li><span>4</span><span>On the missing right angle. <i>Annals</i>, volume 11, withdrawn, found, withdrawn.</span></li>
+      <li><span>5</span><span>Correction to volume 13, which has not been written. For “ceiling” read “floor” throughout.</span></li>
+      <li><span>6</span><span>The arithmetic in this number is correct. Readers who find an error are asked to check whether it is pointing at them.</span></li>
+    </ol>
+  </section>
+</main>
+<footer class="sheet grid note"><p style="grid-column:1/span 3">Annals of Impossible Building</p><p style="grid-column:4/span 6">Published for the Department by the Department. The Department, its marks and its findings are invented. The geometry is not.</p><p style="grid-column:10/-1"><a href="#top" class="ok-more">Back to the first step</a></p></footer>
+<script>
+  const holders = { slip: 'Office of Near Misses', dusk: 'Evening Electricity', echo: 'Regional Echo Board', clover: 'Four Equal Farms', nave: 'Society of Inner Doors', clasp: 'Mutual Embrace Insurance', fold: 'National Crease Institute', bite: 'Union of Missing Corners', pitch: 'The Tent Bank', star: 'Remainder of a Square', coil: 'The Straight Line Company', crate: 'Boxes for Boxes', rank: 'Upward Cooperative', tide: 'Institute for Slow Arrivals', ward: 'Hospital for Buildings', plot: 'Four Unrelated Shapes', swell: 'Inland Sea Authority', trade: 'Bureau of Three Opinions', key: 'The Unlocked Savings Bank', sight: 'Department of Looking', count: 'More, by Weight', bend: 'Detours of the South', knot: 'Committee on Overlap', mill: 'Windless Power', stair: 'Archive of Descents', noon: 'Ministry of Noon', span: 'Bridge and Gap Works', pipe: 'Municipal Corners', facet: 'Smaller Squares Group', crown: 'Royal Commission on Petals', maze: 'Found Property', boat: 'Dry Harbour Line', gate: 'The Shared Wall Company', three: 'Third Party Assurance', bar: 'Right Angles Abroad', absent: 'Absent Square Society', lantern: 'Association of Edges', hinge: 'Quarter Past, Clockmakers', weir: 'Against the Current', post: 'Pillar and Post Office' };
+  const marks = document.querySelector('#marks');
+  Object.entries(holders).forEach(([name, holder], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<span>${OKMarks.svg(name, { construction: true })}</span><span><b>${i + 1}</b><span>${holder}</span><em></em></span>`;
+    b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')));
+    marks.append(b);
+    OKMarks.weigh(name).then((dark) => (b.querySelector('em').textContent = `${(dark * 100).toFixed(1)}% black`));
+  });
+  // Every step, worked out as in the text: x and y in treads, the building's height, and where that lands on the sheet.
+  const rows = document.querySelector('#rows'), sides = [[-1, 0, 3], [0, -1, 2], [1, 0, 5], [0, 1, 4]]; let x = 0, y = 0, n = 0;
+  const row = (name) => rows.insertAdjacentHTML('beforeend', `<tr><td>${name}</td><td>${String(x).replace('-', '−')}</td><td>${String(y).replace('-', '−')}</td><td>${(n * 2 / 14).toFixed(4)}</td><td>${(n * 2 / 14 - (x + y) / 2).toFixed(4)}</td></tr>`);
+  for (const [dx, dy, count] of sides) for (let i = 0; i < count; i++) { row(n + 1); x += dx; y += dy; n++; }
+  row('1 again');
+  const follow = (v) => { const at = v.k && v.k % 14 === 0 ? 14 : v.k % 14; [...rows.children].forEach((r, i) => r.toggleAttribute('data-now', i === at)); };
+  document.querySelector('#fig1').addEventListener('ok-plate', (e) => follow(e.detail.values)); follow({ k: 9 });
+</script>
+</body>
+</html>

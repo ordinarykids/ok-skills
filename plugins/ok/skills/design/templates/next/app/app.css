@@ -1,0 +1,41 @@
+main > section { margin-top: clamp(72px, 9vw, 136px); }
+.big { font-size: clamp(36px, 4.6vw, 68px); font-weight: 700; line-height: 0.96; letter-spacing: -0.055em; max-width: 13em; }
+.hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ok-space-8) var(--ok-space-6); padding-top: var(--ok-space-6); }
+.hero h1 { grid-column: 1 / -1; font-weight: 700; }
+.hero > .ok-media { grid-column: 1 / span 8; --ratio: 8 / 5; }
+.hero > div:last-child { grid-column: 9 / -1; display: grid; align-content: space-between; justify-items: start; gap: var(--ok-space-8); }
+.figure { display: grid; grid-template-columns: 5fr 7fr; gap: var(--ok-space-12); align-items: center; }
+.figure > div:first-child { display: grid; gap: var(--ok-space-5); max-width: 30em; }
+.poster { display: grid; place-items: center; aspect-ratio: 5 / 7; border: 1px solid; } .poster > span { width: 76%; }
+.under { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 15px; }
+.end { margin-top: clamp(72px, 9vw, 136px); border-top: 1px solid; }
+
+/* The register */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ok-space-4) var(--ok-space-6); margin-bottom: var(--ok-space-8); }
+.top h1 { font-size: clamp(32px, 3.4vw, 48px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; margin-right: auto; }
+.marks { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 1px; padding: 1px; }
+.cell { position: relative; display: grid; width: 100%; padding: 12px; border: 0; outline: 1px solid var(--ok-content-primary); background: var(--ok-background-primary); color: var(--ok-content-primary); font-size: 13px; line-height: 1.3; text-align: left; }
+.cell > .words { display: flex; justify-content: space-between; gap: 8px; }
+.cell > .holder { min-height: 2.6em; margin-top: 4px; }
+.cell > .drawing { width: 84%; margin: 12px auto; }
+.cell[data-held] { --ok-content-primary: var(--ok-on, #fff); --ok-background-primary: #000; }
+.cell:focus-visible { z-index: 2; outline: 3px solid var(--ok-focus); }
+@media (hover: hover) { .cell .drawing { transition: scale var(--ok-dur-2) var(--ok-ease-out); } .cell:hover .drawing { scale: 1.08; } }
+.tray { display: grid; gap: var(--ok-space-3); margin-top: auto; padding: 0 12px 12px; font-size: 14px; line-height: 1.4; }
+.tray strong { font-size: 56px; font-weight: 700; letter-spacing: -0.06em; line-height: 0.9; }
+.square { position: relative; width: 100%; aspect-ratio: 1; border: 1px solid; }
+.square > i { position: absolute; left: 0; bottom: 0; width: calc(var(--side) * 100%); aspect-ratio: 1; background: var(--ok-content-primary); transition: width var(--ok-dur-3) var(--ok-ease-out); }
+.detail { display: grid; gap: var(--ok-space-6); }
+.detail h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+.detail dl div { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-top: 1px solid; font-size: 15px; }
+.detail dl div:last-child { border-bottom: 1px solid; }
+.detail .acts { display: flex; gap: var(--ok-space-3); }
+.narrow { display: none; }
+.none { padding-block: var(--ok-space-16); display: grid; justify-items: start; gap: var(--ok-space-4); }
+
+@media (max-width: 759px) {
+  .hero > .ok-media, .hero > div:last-child { grid-column: 1 / -1; }
+  .figure { grid-template-columns: minmax(0, 1fr); gap: var(--ok-space-8); }
+  .narrow { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-block: 8px; border-block: 1px solid; font-size: 14px; }
+  .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

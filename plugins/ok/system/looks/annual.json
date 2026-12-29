@@ -1,0 +1,54 @@
+{
+  "name": "annual",
+  "label": "Annual",
+  "color": {
+    "backgroundPrimary": "#FFFFFF",
+    "backgroundSecondary": "#F0F0F0",
+    "backgroundInversePrimary": "#000000",
+    "backgroundAccent": "#E1140A",
+    "contentPrimary": "#000000",
+    "contentSecondary": "#4A4A4A",
+    "contentInversePrimary": "#FFFFFF",
+    "contentOnAccent": "#FFFFFF",
+    "borderOpaque": "#000000",
+    "borderSelected": "#000000",
+    "focus": "#E1140A",
+    "data": [
+      "#EC392D",
+      "#69B5E0",
+      "#FFC72E",
+      "#84B845",
+      "#873C95"
+    ]
+  },
+  "type": {
+    "family": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "weightRegular": 400,
+    "weightMedium": 500,
+    "weightStrong": 700,
+    "reading": "'Helvetica Neue', Helvetica, Arial, sans-serif"
+  },
+  "shape": {
+    "radiusAction": "0px",
+    "radiusField": "0px",
+    "radiusContainer": "0px",
+    "hairline": "1px"
+  },
+  "imagery": {
+    "style": "geometry",
+    "note": "Flat black on white, and red for what was measured. An old annual of trademarks, or a journal that means it."
+  },
+  "motion": {
+    "character": "quiet",
+    "typeEnter": "line-roll"
+  },
+  "sound": {
+    "note": "Sparse tonal pulse."
+  },
+  "forbid": [
+    "shadow",
+    "gradient",
+    "glass",
+    "bevel"
+  ]
+}

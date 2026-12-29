@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-look="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night School</title>
+<link rel="stylesheet" href="_ok/ok.tokens.css">
+<link rel="stylesheet" href="_ok/ok.css">
+<script src="_ok/ok.geometry.js"></script>
+<script src="_ok/ok.motion.js"></script>
+<style>
+  .stage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--ok-space-10); align-items: stretch; padding-block: var(--ok-space-8) var(--ok-space-16); }
+  .stage .ok-media { --ratio: 1; }
+  .words { display: grid; align-content: space-between; justify-items: start; gap: var(--ok-space-10); }
+  .words h1 { font-size: clamp(48px, 7.4vw, 112px); font-weight: var(--ok-weight-strong); line-height: 0.9; letter-spacing: -0.06em; }
+  .words h1 > span { display: block; }
+  @media (max-width: 760px) { .stage { grid-template-columns: minmax(0, 1fr); gap: var(--ok-space-5); padding-block: var(--ok-space-5) var(--ok-space-10); } .stage .ok-media { order: -1; --ratio: 2 / 1; } .words { gap: var(--ok-space-6); } }
+</style>
+</head>
+<body>
+<!-- Replace: the product's name, and links only to places that exist. -->
+<header class="ok-nav"><div class="ok-wrap">
+  <a class="ok-nav__mark" href="#top">Night School</a>
+  <nav aria-label="Main"><a href="#out">This term</a></nav>
+</div></header>
+
+<main class="ok-wrap" id="top">
+  <!-- Replace: one short sentence that changes with the thing pointed at, and one primary action. -->
+  <section class="stage">
+    <div class="words">
+      <h1><span id="noun">Lines</span><span id="state">has 3 places.</span></h1>
+      <button class="ok-button" data-ok-open="#new">Add a class</button>
+    </div>
+    <div class="ok-media"><canvas id="form" data-ok="geometry" data-ok-moment data-show="lens" role="img" aria-label="The subject of the class you are looking at"></canvas></div>
+  </section>
+
+  <!-- Replace: the thing people come here to scan. Status is always written, never only a mark. -->
+  <section class="ok-stack" id="out" aria-labelledby="out-title" style="padding-bottom: var(--ok-space-24)">
+    <h2 class="ok-heading-xs" id="out-title">This term</h2>
+    <div class="ok-list" id="classes">
+      <button class="ok-row" data-ok-open="#class" data-show="lens" style="--cols: 82px 1fr 24% 18% 16px"><span class="ok-secondary" data-narrow="hide">Week 1</span><span>Lines</span><span data-narrow="hide">Rosa Marsh</span><span class="ok-status" data-state="review">3 places</span><span class="ok-row__chevron" aria-hidden="true"></span></button>
+      <button class="ok-row" data-ok-open="#class" data-show="trio" style="--cols: 82px 1fr 24% 18% 16px"><span class="ok-secondary" data-narrow="hide">Week 3</span><span>Circles</span><span data-narrow="hide">Ade Bello</span><span class="ok-status" data-state="done">Full</span><span class="ok-row__chevron" aria-hidden="true"></span></button>
+      <button class="ok-row" data-ok-open="#class" data-show="pinwheel" style="--cols: 82px 1fr 24% 18% 16px"><span class="ok-secondary" data-narrow="hide">Week 5</span><span>Corners</span><span data-narrow="hide">Kim Osei</span><span class="ok-status" data-state="review">7 places</span><span class="ok-row__chevron" aria-hidden="true"></span></button>
+      <button class="ok-row" data-ok-open="#class" data-show="vaults" style="--cols: 82px 1fr 24% 18% 16px"><span class="ok-secondary" data-narrow="hide">Week 7</span><span>Depth</span><span data-narrow="hide">Lena Fort</span><span class="ok-status" data-state="review">1 place</span><span class="ok-row__chevron" aria-hidden="true"></span></button>
+      <button class="ok-row" data-ok-open="#class" data-show="void" style="--cols: 82px 1fr 24% 18% 16px"><span class="ok-secondary" data-narrow="hide">Week 10</span><span>Nothing</span><span data-narrow="hide">Rosa Marsh</span><span class="ok-status" data-state="backlog">Not open yet</span><span class="ok-row__chevron" aria-hidden="true"></span></button>
+    </div>
+  </section>
+</main>
+
+<!-- The primary action. -->
+<aside class="ok-sheet" id="new" aria-labelledby="new-title">
+  <form class="ok-stack" style="--gap: var(--ok-space-8)" novalidate>
+    <h2 class="ok-heading-l" id="new-title">Add a class</h2>
+    <label class="ok-field"><span>Subject</span><input name="subject" autocomplete="off" aria-describedby="subject-note"><small id="subject-note" data-problem="Give the class a subject">One or two words, as it will be chalked on the door</small></label>
+    <label class="ok-field"><span>Teacher</span><input name="teacher" autocomplete="off" aria-describedby="teacher-note"><small id="teacher-note" data-problem="Someone has to teach it">Whoever holds the key that evening</small></label>
+    <div class="ok-actions"><button class="ok-button" type="submit">Open it</button><button class="ok-button ok-button--tertiary" type="button" data-ok-close>Cancel</button></div>
+  </form>
+</aside>
+
+<!-- What a row opens. -->
+<aside class="ok-sheet ok-stack" id="class" aria-labelledby="class-title" style="--gap: var(--ok-space-8)">
+  <div class="ok-stack" style="--gap: var(--ok-space-2)"><h2 class="ok-heading-l" id="class-title">Lines</h2><p class="ok-secondary" id="class-note">Week 1, with Rosa Marsh</p></div>
+  <div class="ok-actions"><button class="ok-button" id="take">Take a place</button><button class="ok-button ok-button--tertiary" data-ok-close>Close</button></div>
+</aside>
+
+<script>
+  const $ = (selector, from = document) => from.querySelector(selector);
+  const classes = $('#classes'), field = OK.geometry($('#form'));
+  $('#form').dataset.okReady = '';
+  let current, week = 11;
+  const places = (n) => (n ? `${n} place${n > 1 ? 's' : ''}` : 'Full');
+  const sentence = (status) => (status === 'Full' ? 'is full.' : status === 'Not open yet' ? 'is not open yet.' : `has ${status}.`);
+
+  // Resting the pointer on a row, or moving to it with the keyboard, makes it the subject of the page.
+  function subject(row) {
+    field.show(row.dataset.show ?? 'rule');
+    for (const [id, text] of [['#noun', row.children[1].textContent], ['#state', sentence($('.ok-status', row).textContent)]])
+      if ($(id).textContent !== text) OK.swap($(id), text);
+  }
+  let wait;
+  classes.addEventListener('pointerover', (e) => {
+    const row = e.target.closest('.ok-row');
+    if (e.pointerType !== 'mouse' || !row) return;
+    clearTimeout(wait);
+    wait = setTimeout(subject, 90, row); // a pointer on its way somewhere else chooses nothing
+  });
+  classes.addEventListener('pointerout', () => clearTimeout(wait));
+  classes.addEventListener('focusin', (e) => subject(e.target.closest('.ok-row')));
+
+  // A row fills the sheet it opens.
+  classes.addEventListener('click', (e) => {
+    current = e.target.closest('.ok-row');
+    if (!current) return;
+    const [when, name, teacher, status] = [...current.children].map((cell) => cell.textContent);
+    $('#class-title').textContent = name;
+    $('#class-note').textContent = `${when}, with ${teacher}. ${status}.`;
+    $('#take').hidden = !parseInt(status);
+  });
+  $('#take').addEventListener('click', () => {
+    const status = $('.ok-status', current), left = parseInt(status.textContent) - 1;
+    status.textContent = places(left);
+    if (!left) status.dataset.state = 'done';
+    subject(current);
+    OK.sheet($('#class')).close();
+    OK.toast(`Your place in ${$('#class-title').textContent} is kept`);
+  });
+
+  $('#new form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inputs = [...e.target.querySelectorAll('input')];
+    for (const input of inputs) {
+      const field = input.closest('.ok-field'), note = $('small', field), empty = !input.value.trim();
+      note.dataset.help ??= note.textContent;
+      note.textContent = empty ? note.dataset.problem : note.dataset.help;
+      field.toggleAttribute('data-invalid', empty);
+      input.setAttribute('aria-invalid', String(empty));
+    }
+    const wrong = inputs.find((input) => !input.value.trim());
+    if (wrong) return wrong.focus();
+
+    const row = classes.firstElementChild.cloneNode(true), [name, teacher] = inputs.map((input) => input.value.trim());
+    [`Week ${week++}`, name, teacher, places(12)].forEach((text, i) => (row.children[i].textContent = text));
+    row.children[3].dataset.state = 'review';
+    delete row.dataset.show;
+    classes.prepend(row);
+    subject(row);
+    e.target.reset();
+    OK.sheet($('#new')).close();
+    OK.toast(`${name} is open`);
+  });
+</script>
+</body>
+</html>

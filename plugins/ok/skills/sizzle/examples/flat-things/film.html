@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-look="annual">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum of Flat Things</title>
+<link rel="stylesheet" href="../../../../system/dist/ok.tokens.css">
+<link rel="stylesheet" href="../../../../system/css/ok.css">
+<link rel="stylesheet" href="../../../../system/css/ok.film.css">
+<script src="../../../../system/js/ok.dots.js"></script>
+<script src="../../../../system/js/ok.forms.js"></script>
+<script src="../../../../system/js/ok.geometry.js"></script>
+<script src="../../../../system/js/ok.marks.js"></script>
+<script src="../../../../system/js/ok.motion.js"></script>
+<script src="../../../../system/js/ok.film.js"></script>
+<script src="site/plate.js"></script>
+</head>
+<body>
+<script>
+  // The idea: a museum denies, one picture at a time, everything you can plainly see. Each denial is true.
+  OK.film({
+    beat: 16, // 112 a minute
+    size: [1920, 1080],
+    sound: { key: 'A', mood: 'minor' },
+    shots: [
+      { name: 'a ball', beats: 5, geometry: { show: 'lens', weight: 3, loop: 12 }, energy: 0 },
+      { name: 'no ball', beats: 3, words: { say: 'There is no ball.', size: 'fill', place: 'middle left', in: 0, by: 'cut' }, energy: 0 },
+      // Half rings, slid along by one. It was never a spiral.
+      { name: 'a spiral', beats: 7, geometry: { show: ['rings', 'shift'], every: 2, weight: 3.4, draw: 1, loop: 0 }, words: { say: 'This is not|a spiral.', place: 'middle left', in: 2 }, energy: 1 },
+      { name: 'a heap', beats: 6, geometry: { show: 'tumble', weight: 3, draw: 2 }, words: { say: 'Fifteen blocks,|or a ceiling.', place: 'bottom left', in: 1.5 }, energy: 1 },
+      // The turn: ground and ink change places.
+      { name: 'columns', beats: 7, ground: 'inverse', geometry: { show: 'balusters', draw: 3, loop: 16 }, words: { say: 'Six of these|are gaps.', place: 'middle left', in: 2.5 }, energy: 2 },
+      { name: 'forty marks', beats: 5, ground: 'plain', cut: 'hard', mark: { show: ['nave', 'fold', 'crate', 'tide', 'knot', 'three', 'weir', 'trade', 'star', 'absent'], every: 0.5 }, energy: 2 },
+      { name: 'the line', beats: 4, words: { say: 'Nothing|sticks out.', size: 'fill', place: 'middle left', in: 0, by: 'cut' }, energy: 3 },
+      { name: 'the site', beats: 14, screen: { plate: 'site', from: 1.6, look: ['all', { on: '#book', at: 7, over: 1.5, fill: 0.8 }], bleed: true }, energy: 2 },
+      { name: 'the end', beats: 7, geometry: { show: 'endless', weight: 3, draw: 1.5, loop: 8, box: [0.44, 0.06, 0.52, 0.88] }, words: [{ say: 'Museum of|Flat Things', place: 'middle left', in: 0 }, { say: 'Third floor of two. Take the lift.', size: 's', place: 'bottom left', in: 2 }], energy: 1 },
+    ],
+  });
+</script>
+</body>
+</html>

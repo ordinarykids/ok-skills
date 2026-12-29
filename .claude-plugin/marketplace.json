@@ -1,0 +1,19 @@
+{
+  "name": "ok-skills",
+  "metadata": {
+    "description": "Research, prototypes, presentations and short films for OK, and a small product team."
+  },
+  "owner": {
+    "name": "Jason"
+  },
+  "plugins": [
+    {
+      "name": "ok",
+      "source": "./plugins/ok"
+    },
+    {
+      "name": "team",
+      "source": "./plugins/team"
+    }
+  ]
+}

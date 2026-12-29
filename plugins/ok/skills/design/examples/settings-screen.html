@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en-GB" data-look="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings, Longwave</title>
+<link rel="stylesheet" href="../../../system/dist/ok.tokens.css">
+<link rel="stylesheet" href="../../../system/css/ok.css">
+<script src="../../../system/js/ok.dots.js"></script>
+<script src="../../../system/js/ok.forms.js"></script>
+<script src="../../../system/js/ok.motion.js"></script>
+<style>
+  main { display: grid; gap: var(--ok-space-24); padding-block: var(--ok-space-16) var(--ok-space-24); }
+  .first { gap: var(--ok-space-12) var(--ok-space-6); }
+  .fact { display: grid; gap: var(--ok-space-8); } /* clear of the line as it rolls */
+  .voice { --span: 7; }
+  .controls { grid-column: 9 / -1; }
+  .rest { --span: 7; }
+
+  /* The strip is 75 minutes wide, the longest an hour can take. The voice starts at its left edge and ends when the hour does. */
+  .strip { position: relative; height: 260px; overflow: clip; overflow-clip-margin: 6px; }
+  .strip canvas { position: absolute; left: 50%; top: 50%; width: 112.5%; max-width: none; aspect-ratio: 9 / 8; translate: -50% -50%; }
+  .saved { position: absolute; inset: 0 20% 0 calc(var(--end, 0.667) * 100% + 6px); background: var(--ok-background-accent); }
+  .words { max-width: none; margin-top: var(--ok-space-5); color: var(--ok-content-secondary); }
+  .words span { transition: color var(--ok-dur-2) var(--ok-ease-out); }
+  .words span[data-said] { color: var(--ok-content-primary); }
+
+  .speed { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .speed input { grid-column: 1 / -1; }
+  #hear { justify-self: start; min-width: 168px; }
+  .ok-row small { display: block; color: var(--ok-content-secondary); font-size: 14px; }
+  fieldset legend { padding: 0; margin-bottom: var(--ok-space-1); font-size: 14px; color: var(--ok-content-secondary); }
+  fieldset .ok-radio { display: flex; }
+
+  @media (max-width: 899px) {
+    .voice, .rest { --span: 12; }
+    .controls { grid-column: 1 / -1; }
+  }
+  @media (max-width: 599px) {
+    main { gap: var(--ok-space-16); padding-block: var(--ok-space-6) var(--ok-space-16); }
+    .first { gap: var(--ok-space-5); }
+    .fact { gap: var(--ok-space-3); }
+    .strip { height: 200px; }
+    .words { margin-top: var(--ok-space-3); }
+  }
+</style>
+</head>
+<body>
+<header class="ok-nav"><div class="ok-wrap">
+  <span class="ok-nav__mark">Longwave</span>
+  <nav aria-label="Main"><a href="#next" data-ok-open="#next">Up next</a><a href="#settings" aria-current="page">Settings</a></nav>
+</div></header>
+
+<main class="ok-wrap" id="settings">
+  <section class="ok-grid first">
+    <div class="fact">
+      <h1 class="ok-display-l"><span style="display: block">An hour in</span> <span id="length">50 minutes.</span></h1>
+      <p id="because" aria-live="polite">At 1.2×, silences and all: 10 minutes back.</p>
+    </div>
+
+    <div class="voice">
+      <div class="strip" id="strip"><div class="saved"></div><canvas id="voice" data-ok-moment role="img" aria-label="A sentence as a voice, made of dots. It gets shorter as you speed it up."></canvas></div>
+      <p class="words" id="words"></p>
+    </div>
+
+    <div class="controls ok-stack" style="--gap: var(--ok-space-3)">
+      <div class="speed">
+        <label for="speed">Speed</label><output class="ok-numeric" id="shown" for="speed">1.2×</output>
+        <input class="ok-range" id="speed" type="range" min="0.8" max="2" step="0.1" value="1.2">
+      </div>
+      <button class="ok-button" id="hear" type="button">Hear it at 1.2×</button>
+      <div class="ok-list" style="margin-top: var(--ok-space-4)">
+        <label class="ok-row" style="--cols: 1fr auto; --cols-narrow: 1fr auto"><span>Trim silence<small>About 5 minutes in an hour</small></span><span class="ok-toggle"><input type="checkbox" role="switch" id="trim"></span></label>
+        <label class="ok-row" style="--cols: 1fr auto; --cols-narrow: 1fr auto"><span>Lift quiet voices<small>Brings a mumble up to the rest</small></span><span class="ok-toggle"><input type="checkbox" role="switch" id="lift"></span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="ok-grid" aria-labelledby="rest-title">
+    <div class="rest ok-stack">
+      <h2 class="ok-heading-xs" id="rest-title">Everything else</h2>
+      <div class="ok-list">
+        <button class="ok-row" data-ok-open="#skips" style="--cols: 1fr auto 16px; --cols-narrow: 1fr auto 16px"><span>Skip buttons</span><span class="ok-secondary" id="skips-now">15 back, 30 forward</span><span class="ok-row__chevron" aria-hidden="true"></span></button>
+        <button class="ok-row" data-ok-open="#downloads" style="--cols: 1fr auto 16px; --cols-narrow: 1fr auto 16px"><span>Downloads</span><span class="ok-secondary" id="downloads-now"></span><span class="ok-row__chevron" aria-hidden="true"></span></button>
+        <button class="ok-row" data-ok-open="#alerts" style="--cols: 1fr auto 16px; --cols-narrow: 1fr auto 16px"><span>New episodes</span><span class="ok-secondary" id="alerts-now"></span><span class="ok-row__chevron" aria-hidden="true"></span></button>
+        <button class="ok-row" data-ok-open="#account" style="--cols: 1fr auto 16px; --cols-narrow: 1fr auto 16px"><span>Account</span><span class="ok-secondary" id="account-now">ines@marlow.example</span><span class="ok-row__chevron" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside class="ok-sheet ok-stack" id="next" aria-labelledby="next-title" style="--gap: var(--ok-space-8)">
+  <div class="ok-stack" style="--gap: var(--ok-space-2)"><h2 class="ok-heading-l" id="next-title">Up next</h2><p class="ok-secondary" id="next-note"></p></div>
+  <div class="ok-list" id="queue"></div>
+  <div class="ok-actions"><button class="ok-button" data-ok-close>Done</button></div>
+</aside>
+
+<aside class="ok-sheet ok-stack" id="skips" aria-labelledby="skips-title" style="--gap: var(--ok-space-8)">
+  <h2 class="ok-heading-l" id="skips-title">Skip buttons</h2>
+  <fieldset><legend>Back</legend>
+    <label class="ok-radio"><input type="radio" name="back" value="10"><span>10 seconds</span></label>
+    <label class="ok-radio"><input type="radio" name="back" value="15" checked autofocus><span>15 seconds</span></label>
+    <label class="ok-radio"><input type="radio" name="back" value="30"><span>30 seconds</span></label>
+  </fieldset>
+  <fieldset><legend>Forward</legend>
+    <label class="ok-radio"><input type="radio" name="forward" value="15"><span>15 seconds</span></label>
+    <label class="ok-radio"><input type="radio" name="forward" value="30" checked><span>30 seconds</span></label>
+    <label class="ok-radio"><input type="radio" name="forward" value="60"><span>60 seconds</span></label>
+  </fieldset>
+  <div class="ok-actions"><button class="ok-button" data-ok-close>Done</button></div>
+</aside>
+
+<aside class="ok-sheet ok-stack" id="downloads" aria-labelledby="downloads-title" style="--gap: var(--ok-space-8)">
+  <div class="ok-stack" style="--gap: var(--ok-space-2)"><h2 class="ok-heading-l" id="downloads-title">Downloads</h2><p class="ok-secondary" id="downloads-note" aria-live="polite"></p></div>
+  <div class="ok-list">
+    <label class="ok-row" style="--cols: 1fr auto; --cols-narrow: 1fr auto"><span>Wi-Fi only<small id="wifi-note">Nothing uses your mobile data</small></span><span class="ok-toggle"><input type="checkbox" role="switch" id="wifi" checked></span></label>
+  </div>
+  <div id="kept"></div>
+  <div class="ok-actions"><button class="ok-button" data-ok-close>Done</button></div>
+</aside>
+
+<aside class="ok-sheet ok-stack" id="alerts" aria-labelledby="alerts-title" style="--gap: var(--ok-space-8)">
+  <div class="ok-stack" style="--gap: var(--ok-space-2)"><h2 class="ok-heading-l" id="alerts-title">New episodes</h2><p class="ok-secondary">Get a note when one of these comes out.</p></div>
+  <div class="ok-list" id="shows"></div>
+  <div class="ok-actions"><button class="ok-button" data-ok-close>Done</button></div>
+</aside>
+
+<aside class="ok-sheet" id="account" aria-labelledby="account-title">
+  <form class="ok-stack" style="--gap: var(--ok-space-8)" novalidate>
+    <h2 class="ok-heading-l" id="account-title">Account</h2>
+    <label class="ok-field"><span>Email</span><input name="email" type="email" autocomplete="off" spellcheck="false" value="ines@marlow.example" aria-describedby="email-note"><small id="email-note">Your shows and settings follow this address</small></label>
+    <div class="ok-actions"><button class="ok-button" type="submit">Change email</button><button class="ok-button ok-button--tertiary" type="button" data-ok-close>Cancel</button></div>
+  </form>
+</aside>
+
+<script>
+  const $ = (selector, from = document) => from.querySelector(selector);
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  // ---- What the settings add up to ----
+  const HOUR = 60;
+  const SILENCE = 5; // minutes in an hour of talk. A placeholder until there is a real measure.
+  const LONGEST = 75; // an hour at 0.8×: the full width of the strip
+  const set = { speed: 1.2, trim: 0, lift: 0 };
+  const takes = (minutes, { speed, trim } = set) => (minutes * (HOUR - SILENCE * trim)) / HOUR / speed;
+  const times = () => `${set.speed}×`;
+
+  // ---- The voice ----
+  // One bar for each syllable, as loud as it is said. The second sentence is said quietly.
+  const lines = [
+    { text: 'The lamp needed winding every four hours.', beats: [1, 1, 2, 2, 2, 1, 1], loud: [0.4, 0.86, 0.66, 0.34, 0.92, 0.5, 0.7, 0.4, 0.78, 1] },
+    { text: 'So nobody slept the night through.', beats: [1, 3, 1, 1, 1, 1], loud: [0.24, 0.32, 0.2, 0.16, 0.38, 0.14, 0.44, 0.26], lifted: [0.52, 0.72, 0.46, 0.36, 0.84, 0.32, 0.96, 0.56] },
+  ];
+  const GAP = 3;
+  const bars = [
+    ...lines[0].loud.map((loud, i) => ({ at: i, loud, lifted: loud })),
+    ...Array.from({ length: GAP }, (_, i) => ({ at: 10 + i, hush: i })),
+    ...lines[1].loud.map((loud, i) => ({ at: 13 + i, loud, lifted: lines[1].lifted[i] })),
+  ];
+  const SLOTS = 21;
+  const THICK = 0.34; // of the space a bar has
+  const now = { speed: 0.8, trim: 0, lift: 1, rise: 1, turn: 0 }; // what the dots are doing, on its way to `set`
+  let head = null; // how far through the sentence the reading is, in bars; null when nobody is speaking
+  const strip = $('#strip');
+  const height = () => (strip.clientHeight / strip.clientWidth) * 800 * 0.98; // in the form's own units
+  let tall = height();
+
+  const { lathe, ball } = OKDots.solids;
+  const { sin, cos, abs, sign, min, max, exp, PI } = Math;
+  const STEP = 40, R = 9;
+  const [reach, half] = [tall / 2, (bar) => max(R, bar.lifted * reach)];
+  const mix = (a, b, k) => a + (b - a) * k;
+  const parts = bars.map((bar, i) => {
+    const at = [(i - (bars.length - 1) / 2) * STEP, 0, 0];
+    if (bar.hush !== undefined) return ball({ radius: 0.6, at, share: 160 });
+    const straight = half(bar) - R;
+    return lathe({ at, share: bar.lifted > bar.loud ? 0.7 : 1, profile: Array.from({ length: 26 }, (_, j) => {
+      const a = ((j % 13) / 12) * (PI / 2);
+      return j < 13 ? [-straight - R * cos(a), R * sin(a)] : [straight + R * sin(a), R * cos(a)];
+    }) });
+  });
+  // At this size the full 4,608 dots are a grey haze. The spare ones wait in the middle, unseen.
+  const voiced = parts.reduce((all, part) => all + part.area, 0);
+  parts.push(ball({ radius: 1, weight: 0, share: (voiced * 1.4) / (4 * PI) }));
+
+  // Each dot asks the settings where it should be, every time it is drawn.
+  function place([x, y, z, seen]) {
+    if (!seen) return [0, 0, 0, 0];
+    const i = Math.round(x / STEP + (bars.length - 1) / 2), bar = bars[i];
+    const gap = GAP - (SLOTS * SILENCE * now.trim) / HOUR;
+    const length = (800 * takes(HOUR, now)) / LONGEST;
+    const slot = length / (SLOTS - GAP + gap - 1 + 2 * THICK), thick = slot * THICK;
+    const after = max(0, bar.at - 9), slotAt = min(bar.at, 9) + (after ? (min(after, 4) / 4) * (gap + 1) + max(0, after - 4) : 0);
+    let [dx, dz] = [x - (i - (bars.length - 1) / 2) * STEP, z];
+    [dx, dz] = [dx * cos(now.turn) + dz * sin(now.turn), dz * cos(now.turn) - dx * sin(now.turn)];
+    const X = -400 + thick + slotAt * slot;
+    if (bar.hush !== undefined) return [X + dx, y, dz, 1.1 * (bar.hush === 1 ? 1 : 1 - now.trim)];
+
+    const near = head === null ? 9 : bar.at - head;
+    const loud = mix(bar.loud, bar.lifted, now.lift) * (1 + (OK.reduced() ? 0 : 0.16) * exp(-near * near));
+    const wave = max(0, min(1, now.rise * 2.2 - (1.2 * bar.at) / SLOTS));
+    const tip = max(thick, (loud * tall * wave) / 2), k = thick / R, straight = half(bar) - R;
+    const Y = abs(y) <= straight ? (straight ? (y / straight) * (tip - thick) : 0) : sign(y) * (tip - thick + (abs(y) - straight) * k);
+    return [X + dx * k, Y, dz * k, (near > 0.5 && head !== null ? 0.45 : 1) * (bar.lifted > bar.loud ? mix(0.85, 1.15, now.lift) : 1) * max(0, 0.4 + 0.8 * (dz / R)) * min(1, 0.4 + 0.65 * k)];
+  }
+
+  const field = OK.form($('#voice'), {
+    forms: { voice: { parts, move: place, hold: { yaw: 0, pitch: 0, swing: 0 } } },
+    playing: false,
+    interactive: false,
+  });
+  function draw() {
+    field.seek(0);
+    strip.style.setProperty('--end', min(0.8, takes(HOUR, now) / LONGEST));
+  }
+  new ResizeObserver(() => { tall = height(); draw(); }).observe(strip);
+
+  // The dots follow the settings from wherever they are, then stop.
+  let request = 0, last;
+  function follow(time) {
+    const since = time - (last ?? time), gone = min(60, since); // the reading keeps real time; the dots never jump
+    last = time;
+    let moving = false;
+    for (const key of ['speed', 'trim', 'lift']) {
+      const left = set[key] - now[key];
+      const step = left * (1 - exp(-gone / 110));
+      now[key] = abs(left) < 0.002 ? set[key] : now[key] + step;
+      now.turn += abs(step) * 1.6;
+      moving ||= now[key] !== set[key];
+    }
+    if (now.rise < 1) { now.rise = min(1, now.rise + gone / 1100); now.turn += gone * 0.0012; moving = true; }
+    if (head !== null) { read(min(1000, since)); if (!OK.reduced()) now.turn += gone * 0.0016; moving = true; }
+    draw();
+    request = moving ? requestAnimationFrame(follow) : 0;
+    if (!moving) last = undefined;
+  }
+  function wake() {
+    if (OK.reduced()) { Object.assign(now, set, { rise: 1 }); draw(); if (head === null) return; }
+    request ||= requestAnimationFrame(follow);
+  }
+  Object.assign(now, set, { rise: OK.reduced() ? 1 : 0 });
+  wake();
+
+  // ---- What the page says about it ----
+  const length = $('#length');
+  document.querySelectorAll('h1 > span').forEach(OK.hang);
+  function say(roll) {
+    const minutes = Math.round(takes(HOUR));
+    const back = HOUR - minutes;
+    const text = minutes === HOUR ? 'an hour.' : `${minutes} minutes.`;
+    if (length.textContent !== text) {
+      if (roll) OK.swap(length, text);
+      else { length.classList.remove('ok-swap'); length.textContent = text; }
+    }
+    const how = `At ${times()}, ${set.trim ? 'silence trimmed' : 'silences and all'}`;
+    $('#because').textContent = back ? `${how}: ${plural(Math.abs(back), 'minute')} ${back > 0 ? 'back' : 'longer'}.` : `${how}.`;
+    $('#shown').textContent = times();
+    $('#speed').setAttribute('aria-valuetext', `${set.speed} times. An hour in ${text.slice(0, -1)}`);
+    if (head === null) $('#hear').textContent = `Hear it at ${times()}`;
+    queue();
+  }
+  $('#speed').addEventListener('input', (e) => { set.speed = Number(e.target.value); say(); wake(); });
+  $('#speed').addEventListener('change', () => talking && speak()); // say the sentence again, at the new speed
+  for (const key of ['trim', 'lift']) $('#' + key).addEventListener('change', (e) => { set[key] = Number(e.target.checked); say(true); wake(); });
+
+  // ---- Hearing it ----
+  // The browser reads the sentence with a voice that is already on this device. With none, the words and the dots carry it.
+  const spoken = lines.flatMap((line, n) => {
+    let at = n ? 13 : 0, from = 0;
+    return line.text.split(' ').map((word, i) => {
+      const found = { n, at, char: from, el: Object.assign(document.createElement('span'), { textContent: word }) };
+      at += line.beats[i];
+      from += word.length + 1;
+      return found;
+    });
+  });
+  $('#words').append(...spoken.flatMap(({ el }) => [el, ' ']));
+  const show = () => { for (const word of spoken) word.el.toggleAttribute('data-said', head !== null && word.at <= head + 0.5); };
+
+  const synth = globalThis.speechSynthesis;
+  const voices = () => (synth?.getVoices() ?? []).filter((v) => v.localService && v.lang.startsWith('en'));
+  async function reader() {
+    // Some browsers only list their voices a moment after they are first asked.
+    if (!voices().length) await Promise.race([new Promise((done) => synth?.addEventListener('voiceschanged', done, { once: true })), new Promise((done) => setTimeout(done, 600))]);
+    const all = voices();
+    return all.find((v) => /^(Daniel|Serena|Kate|Samantha|Karen|Moira)\b/.test(v.name)) ?? all.find((v) => v.default) ?? all[0];
+  }
+  let line = 0, talking = false, take = 0, patience = 0, late = 0, told = false;
+
+  async function speak() {
+    const mine = ++take;
+    synth?.cancel();
+    talking = false;
+    late = 0;
+    patience = 2500; // the words wait this long for the voice, then go on without it
+    const [first, end] = line ? [13, 21] : [0, 10];
+    head = first;
+    const voice = await reader();
+    if (mine !== take) return;
+    const goOn = () => {
+      talking = false;
+      patience = 0;
+      if (!told) OK.toast('No voice on this device. Follow the words.');
+      told = true;
+    };
+    if (!voice) return goOn();
+    const u = new SpeechSynthesisUtterance(lines[line].text);
+    Object.assign(u, { voice, lang: voice.lang, rate: set.speed, volume: line && !set.lift ? 0.35 : 1 });
+    const on = (name, act) => (u[name] = (e) => mine === take && act(e));
+    on('onstart', () => { talking = true; });
+    on('onboundary', (e) => { head = max(head, spoken.findLast((w) => w.n === line && w.char <= e.charIndex)?.at ?? first); });
+    on('onend', () => { if (!talking) return goOn(); talking = false; head = end; }); // some browsers end a sentence they never began
+    on('onerror', goOn);
+    synth.speak(u);
+  }
+  // Moves the reading on: 200 ms a syllable at 1×, a second of silence, never past what has been said.
+  function read(gone) {
+    if (patience > 0 && !talking && (head === 0 || head === 13)) { patience -= gone; return show(); }
+    if (talking && (head === 9.6 || head === 20.6) && (late += gone) > 4000) talking = false; // a voice that never says it has finished
+    const beat = gone * set.speed / 200;
+    if (head < 10) head = min(talking ? 9.6 : 10, head + beat);
+    else if (head < 13) { head += (gone * 3) / (set.trim ? 180 : 1000 / set.speed); if (head >= 13) { head = 13; line = 1; speak(); } }
+    else head = min(talking ? 20.6 : 21, head + beat);
+    if (head >= 21) stop();
+    show();
+  }
+  function stop() {
+    take++;
+    synth?.cancel();
+    head = null;
+    talking = false;
+    show();
+    $('#hear').textContent = `Hear it at ${times()}`;
+    wake();
+  }
+  $('#hear').addEventListener('click', () => {
+    if (head !== null) return stop();
+    [head, line] = [0, 0];
+    $('#hear').textContent = 'Stop';
+    speak();
+    wake();
+  });
+  addEventListener('pagehide', () => synth?.cancel());
+
+  // ---- Up next, at the speed that was chosen ----
+  const episodes = [['The last lamp', 'Night Keepers', 60], ['Between the tides', 'Slack Water', 48], ['How to lay a hedge', 'Hedge School', 35]];
+  function queue() {
+    const long = episodes.map(([, , minutes]) => Math.round(takes(minutes)));
+    const all = long.reduce((a, b) => a + b);
+    $('#next-note').textContent = `${Math.floor(all / 60)} h ${all % 60} min in all, at ${times()}`;
+    $('#queue').innerHTML = episodes.map(([title, name], i) => `<div class="ok-row" style="--cols: 1fr auto; --cols-narrow: 1fr auto"><span>${title}<small>${name}</small></span><span class="ok-numeric">${long[i]} min</span></div>`).join('');
+  }
+  $('[data-ok-open="#next"]').addEventListener('click', (e) => e.preventDefault());
+
+  // ---- Skip buttons ----
+  $('#skips').addEventListener('change', (e) => {
+    const [back, forward] = ['back', 'forward'].map((name) => $(`[name="${name}"]:checked`));
+    if (e.target.name === 'back') for (const each of $('#skips').querySelectorAll('[name="back"]')) each.toggleAttribute('autofocus', each === back);
+    $('#skips-now').textContent = `${back.value} back, ${forward.value} forward`;
+  });
+
+  // ---- Downloads ----
+  const all = [{ name: 'Night Keepers', count: 3, size: 168 }, { name: 'Slack Water', count: 3, size: 156 }, { name: 'Hedge School', count: 2, size: 88 }];
+  let kept = [...all];
+  const sum = (list, key) => list.reduce((total, each) => total + each[key], 0);
+  function downloads() {
+    const text = kept.length ? `${plural(sum(kept, 'count'), 'episode')}, ${sum(kept, 'size')} MB` : 'None';
+    $('#downloads-now').textContent = text;
+    $('#downloads-note').textContent = kept.length ? `${text} on this device` : 'Nothing on this device';
+    $('#kept').innerHTML = kept.length
+      ? `<div class="ok-list">${kept.map(({ name, count, size }, i) => `<div class="ok-row" style="--cols: 1fr auto; --cols-narrow: 1fr auto"><span>${name}<small>${plural(count, 'episode')}, ${size} MB</small></span><button class="ok-button ok-button--secondary ok-button--small" data-remove="${i}" aria-label="Remove ${name}">Remove</button></div>`).join('')}</div>`
+      : `<div class="ok-empty"><h3 class="ok-heading-xs">Nothing to play offline</h3><p class="ok-paragraph-s ok-secondary">The next eight episodes come to 412 MB.</p><button class="ok-button ok-button--secondary" id="fetch" style="margin-top: var(--ok-space-3)">Download them</button></div>`;
+  }
+  $('#kept').addEventListener('click', (e) => {
+    const { remove } = e.target.dataset;
+    if (remove !== undefined) {
+      kept.splice(Number(remove), 1);
+      downloads();
+      ($('#kept button') ?? $('#downloads [data-ok-close]')).focus();
+    }
+    if (e.target.id !== 'fetch') return;
+    let got = 0;
+    $('#kept').innerHTML = '<div class="ok-stack" style="--gap: var(--ok-space-3)"><p id="got">Downloading 1 of 8</p><div class="ok-progress" role="progressbar" aria-label="Downloading" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" style="--value: 0%"><span></span></div></div>';
+    $('#downloads [data-ok-close]').focus();
+    const timer = setInterval(() => {
+      got++;
+      if (got < 8) {
+        $('#got').textContent = `Downloading ${got + 1} of 8`;
+        const bar = $('#kept .ok-progress');
+        bar.setAttribute('aria-valuenow', got);
+        bar.style.setProperty('--value', `${(got / 8) * 100}%`);
+        $('#downloads-now').textContent = `${got} of 8 so far`;
+        $('#downloads-note').textContent = `${plural(got, 'episode')} on this device so far`;
+        return;
+      }
+      clearInterval(timer);
+      kept = [...all];
+      downloads();
+      if (!('open' in $('#downloads').dataset)) OK.toast('8 episodes ready to play offline'); // with the sheet open, they can see
+    }, 450);
+  });
+  $('#wifi').addEventListener('change', (e) => ($('#wifi-note').textContent = e.target.checked ? 'Nothing uses your mobile data' : 'Uses mobile data when there is no Wi-Fi'));
+
+  // ---- New episodes ----
+  const shows = [['Night Keepers', 'Weekdays', true], ['Slack Water', 'Sundays', true], ['Hedge School', 'Every other Tuesday', false], ['Low Season', 'Back in March', false]];
+  $('#shows').innerHTML = shows.map(([name, when, on]) => `<label class="ok-row" style="--cols: 1fr auto; --cols-narrow: 1fr auto"><span>${name}<small>${when}</small></span><span class="ok-toggle"><input type="checkbox" role="switch" ${on ? 'checked' : ''}></span></label>`).join('');
+  function alerts() {
+    const on = $('#shows').querySelectorAll(':checked').length;
+    $('#alerts-now').textContent = on ? (on === shows.length ? 'Every show' : `${on} of ${shows.length} shows`) : 'Off';
+  }
+  $('#shows').addEventListener('change', alerts);
+
+  // ---- Account ----
+  $('#account form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { email } = e.target.elements;
+    const note = $('#email-note');
+    note.dataset.help ??= note.textContent;
+    const value = email.value.trim();
+    const wrong = !value ? 'Add an email address' : !value.includes('@') ? 'An address needs an @' : !/@[^@\s.]+(\.[^@\s.]+)+$/.test(value) ? 'Finish the part after the @, like marlow.example' : '';
+    note.textContent = wrong || note.dataset.help;
+    email.closest('.ok-field').toggleAttribute('data-invalid', !!wrong);
+    email.setAttribute('aria-invalid', String(!!wrong));
+    if (wrong) return email.focus();
+    $('#account-now').textContent = value;
+    OK.sheet($('#account')).close();
+  });
+
+  say();
+  downloads();
+  alerts();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+// A readout: the decision first, then the answer, what it rests on, what it does not show, and what happens next.
+// Every word and number here is invented. Keep the order that helps you, and replace the rest.
+globalThis.deck = {
+  name: 'Blank signs',
+  template: 'readout',
+  slides: [
+    { layout: 'title', title: 'The sign said nothing. Most people obeyed it.', body: 'What 240 passengers did at a blank sign, and whether to print the next one.', by: 'Findings\nJanuary 2027',
+      notes: 'The study is invented for this example. Say who paid for yours, who did it, and when.' },
+    { layout: 'text', title: 'Print the arrow and leave out the words', body: ['The words changed nothing we could measure. The place of the sign changed almost everything.', 'We ask for one decision today: whether the next forty signs go up without text.'],
+      notes: 'The answer and the decision, before any evidence.' },
+    { layout: 'facts', title: 'What we did', items: [['240', 'passengers watched, one at a time'], ['4', 'signs, one of them blank'], ['3', 'mornings, from 07:00 to 10:00']], source: 'Platform study, 12 to 14 January', note: 'One station and only mornings, so this says nothing yet about evenings.',
+      notes: 'Sixty passengers for each sign.' },
+    { layout: 'chart', title: 'The blank sign worked as well as the polite one', bars: [['An arrow', 51], ['Please keep right', 44], ['Nothing at all', 43], ['Keep right', 38]], most: 60, point: 3, source: 'Platform study, 12 to 14 January', body: 'Passengers who kept right, of 60 at each sign.',
+      notes: '51, 44, 43 and 38 of 60. The difference between 44 and 43 is one passenger, so call it none.' },
+    { layout: 'chart', title: 'Seven in ten kept right with nothing to read', count: [7, 10], source: '43 of 60 passengers', body: 'They looked at the sign, then at one another.',
+      notes: '43 of 60 is 72 in 100, shown here as seven in ten.' },
+    { layout: 'chart', title: 'Nobody follows a sign they have already passed', points: [['0 m', 85], ['5 m', 72], ['10 m', 41], ['15 m', 12], ['20 m', 4]], unit: '%', least: 0, most: 100, point: [1, 5], source: 'Platform study, 14 January', body: 'Keeping right, by distance beyond the sign.',
+      notes: 'The arrow only. It is the place that matters: at fifteen metres the sign has stopped working.' },
+    { layout: 'quote', title: 'I assumed it was about to say something.', by: 'Passenger 118, at the blank sign', source: 'Exit interviews, 14 January',
+      notes: 'Invented. Give the number of the interview, so that it can be found again.' },
+    { layout: 'versus', title: 'What this does and does not show', items: [['Supported', 'Where a sign stands matters more than what it says, on a crowded platform, in the morning.'], ['Not shown', 'That it holds when the platform is empty, or for someone who has never been there.']],
+      notes: 'Say the right-hand side out loud. It is what makes the left-hand side worth believing.' },
+    { layout: 'table', title: 'Three ways to go on', columns: ['', 'Cost', 'Ready', 'What we would learn'], items: [['Print the words', '£18,000', '2 March', 'Nothing new'], ['Print the arrow', '£11,000', '2 March', 'Whether it lasts'], ['Print nothing', '£6,000', '9 February', 'Whether it was the sign']], point: 2,
+      notes: 'We recommend the second. The third is cheaper, and the one we would like to see.' },
+    { layout: 'rows', title: 'If the answer is yes', items: [['Choose the forty places', 'Within five metres of where people turn', '19 Jan'], ['Print the arrow', 'One size, one colour', '2 Mar'], ['Watch the evenings', 'The same method, 240 more passengers', '16 Mar'], ['Come back', 'With what the evenings said', '30 Mar']],
+      notes: 'Each row has somebody\'s name beside it before the meeting ends.' },
+    { layout: 'end', title: 'Forty signs, no words', body: 'Yes, no, or what you would need to see first.', by: 'Questions',
+      notes: 'The decision again, with the third way to answer.' },
+  ],
+};

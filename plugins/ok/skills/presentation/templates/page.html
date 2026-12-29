@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-look="plain" data-ok-wait>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="_ok/ok.tokens.css">
+<link rel="stylesheet" href="_ok/ok.css">
+<link rel="stylesheet" href="_ok/ok.deck.css">
+<script src="_ok/ok.motion.js"></script>
+<script src="_ok/ok.geometry.js"></script>
+<script src="_ok/ok.notation.js"></script>
+<script src="_ok/ok.marks.js"></script>
+<script src="_ok/ok.deck.js"></script>
+<style>
+/* What this deck needs of its own. */
+</style>
+</head>
+<body>
+<main></main>
+<script src="deck.js"></script>
+<script>
+document.title = deck.name;
+OKDeck.mount(document.querySelector('main'), deck);
+</script>
+</body>
+</html>

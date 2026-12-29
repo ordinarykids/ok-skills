@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-look="ink">
+<head>
+<meta charset="utf-8">
+<title>Film</title>
+<link rel="stylesheet" href="../../system/dist/ok.tokens.css">
+<link rel="stylesheet" href="../../system/css/ok.css">
+<link rel="stylesheet" href="../../system/css/ok.film.css">
+<script src="../../system/js/ok.dots.js"></script>
+<script src="../../system/js/ok.forms.js"></script>
+<script src="../../system/js/ok.geometry.js"></script>
+<script src="../../system/js/ok.marks.js"></script>
+<script src="../../system/js/ok.motion.js"></script>
+<script src="../../system/js/ok.film.js"></script>
+</head>
+<body>
+<script>
+  const { ball, ring, sheet, cloud, line } = OKDots.solids;
+  const log = [], dot = (z, tone) => cloud({ points: [[0, 0, z]], size: 200, tone });
+  const forms = {
+    dot: { fit: false, parts: [cloud({ points: [[50, 20, 0]], size: 60 })] },
+    moon: { parts: [ball({ radius: 100 })] },
+    hoop: { parts: [ring({ radius: 100, tube: 20, tone: 1 })] },
+    sea: { parts: [sheet({ width: 1600, height: 900 })], fit: false, hold: { yaw: 0, pitch: -70 } },
+  };
+  // Each test makes the film it needs: ?film=name
+  const films = {
+    main: { beat: 15, forms, shots: [
+      { name: 'moon', beats: 4, form: 'moon', camera: { zoom: [1, 1.3] }, words: 'One small|light.' },
+      { name: 'hoop', beats: 4, form: 'hoop', camera: { yaw: [0, 40] }, words: { say: 'Turning.', place: 'top left', in: 1, out: 3.5 } },
+      { name: 'sea', beats: 4, form: 'sea', ground: 'inverse', words: { say: '# metres', count: [0, 120], size: 'm', place: 'middle right' } },
+      { name: 'end', beats: 4, cut: 'hard', ground: 'accent', words: { say: 'Fall asleep in Paris.|Wake up in Vienna.', place: 'middle left' } },
+    ] },
+    fair: { beat: 15, forms, shots: [
+      { name: 'moon', beats: 4, form: 'moon', camera: { zoom: [1, 1.3] }, words: 'One small|light.' },
+      { name: 'hoop', beats: 4, form: 'hoop', words: { say: 'Turning.', place: 'top left', in: 1, out: 3.5 } },
+      { name: 'sea', beats: 4, form: 'sea', ground: 'inverse', words: { say: '# metres', count: [0, 120], size: 'm', place: 'middle right' } },
+    ] },
+    late: { beat: 15, forms: { ...forms, slow: { parts: [ball({ radius: 100 })], move: ([x, y, z], t, i, { beat }) => [x, y, z, beat < 2 ? 0 : 1] } }, shots: [
+      { name: 'moon', beats: 4, form: 'moon', camera: { zoom: [1, 1.3] } },
+      { name: 'slow', beats: 5, form: 'slow', cut: 'through', words: { say: 'There.', in: 1 } },
+    ] },
+    named: { beat: 20, forms: {
+      fork: { fit: false, parts: [ball({ name: 'one', radius: 60, at: [-300, 0, 0] }), ball({ name: 'two', radius: 60, at: [300, 0, 0] }), ball({ radius: 40, at: [0, 200, 0] })] },
+      chair: { fit: false, parts: [ball({ radius: 40, at: [0, -200, 0] }), ball({ name: 'two', radius: 60, at: [-300, 0, 0] }), ball({ name: 'one', radius: 60, at: [300, 0, 0] })] },
+    }, shots: [{ beats: 3, form: 'fork', camera: { ease: 'still' } }, { beats: 3, form: 'chair', camera: { ease: 'still' } }] },
+    strikes: { beat: 15, forms, shots: [
+      { name: 'moon', beats: 4, form: 'moon', camera: { zoom: [1, 1.3] } },
+      { name: 'hoop', beats: 4, form: 'hoop', cut: 'hard', camera: { zoom: [1, 1.3] } },
+      { name: 'sea', beats: 4, cut: 'hard', ground: 'inverse', form: 'sea' },
+    ] },
+    even: { beat: 14.1, shots: Array.from({ length: 30 }, () => ({ beats: 1, ground: 'plain' })) },
+    bare: { shots: [{ beats: 2 }] },
+    flat: { beat: 15, shots: [
+      { name: 'lines', beats: 6, geometry: 'lens', words: { say: 'Off by|one.', place: 'bottom left', in: 0 } },
+      { name: 'more', beats: 6, geometry: { show: ['rings', 'shift'], every: 3, weight: 3 }, words: { say: 'And again.', place: 'middle left', in: 0 } },
+      { name: 'solid', beats: 4, ground: 'accent', geometry: 'petals' },
+      { name: 'marks', beats: 4, mark: { show: ['nave', 'trade', 'fold', 'tide'], every: 1 } },
+    ] },
+    blank: { beat: 15, shots: [
+      { name: 'one', beats: 6, geometry: { show: 'lens', draw: 2 } },
+      { name: 'two', beats: 6, geometry: 'rings' },
+    ] },
+    handmade: { beat: 15, shots: [
+      { name: 'rising', beats: 5, draw: (pen, { k, w, h, ink }) => { pen.fillStyle = ink; pen.fillRect(0, h * (0.8 - 0.6 * k), w, h); } },
+      { name: 'falling', beats: 5, cut: 'hard', draw: (pen, { k, w, h, ink }) => { pen.fillStyle = ink; pen.fillRect(0, h * (0.2 + 0.6 * k), w, h); } },
+      { name: 'rising again', beats: 5, cut: 'hard', draw: (pen, { k, w, h, ink }) => { pen.fillStyle = ink; pen.fillRect(0, h * (0.8 - 0.6 * k), w, h); } },
+    ] },
+    handmadeAndStill: { beat: 15, shots: [
+      { name: 'a block', beats: 7, draw: (pen, { w, h, ink }) => { pen.fillStyle = ink; pen.fillRect(0, h / 2, w, h); } },
+      { name: 'nothing', beats: 5, cut: 'hard', draw: () => {} },
+    ] },
+    typed: { beat: 15, shots: [
+      { name: 'one', beats: 4, geometry: 'lens' },
+      { name: 'two', beats: 4, words: { say: 'There is|no ball.', size: 'fill', place: 'middle left', in: 0, by: 'cut' } },
+      { name: 'three', beats: 4, geometry: 'rings' },
+      { name: 'four', beats: 4, words: { say: 'Or this.', size: 'fill', place: 'middle left', in: 0, by: 'cut' } },
+    ] },
+    unknown: { shots: [{ beats: 2, geometry: 'spaghetti' }] },
+    unmarked: { shots: [{ beats: 2, mark: 'swoosh' }] },
+    both: { forms, shots: [{ beats: 2, geometry: 'lens', form: 'moon' }] },
+    rushed: { shots: [{ beats: 2, geometry: 'lens' }, { beats: 2, geometry: 'rings', cut: 'through' }] },
+    same: { forms: { ball: { parts: [ball({ radius: 100 })], hold: { yaw: 0, pitch: 0, swing: 0 } } }, beat: 20, shots: [{ beats: 3, form: 'ball', camera: { ease: 'still' } }, { beats: 3, form: 'ball', camera: { ease: 'still' } }] },
+    quiet: { forms, shots: [{ beats: 4, form: 'moon' }] },
+    through: { forms, beat: 20, shots: [{ beats: 3, form: 'moon' }, { beats: 3, form: 'hoop', cut: 'through' }] },
+    stop: { forms, beat: 20, shots: [{ beats: 3, form: 'moon' }, { beats: 3, form: 'stop', words: { say: 'Good night.', place: 'middle left', in: 0 } }, { beats: 3, ground: 'accent', form: 'moon' }] },
+    tall: { forms, shots: [{ beats: 4, form: 'moon', words: { say: 'A long line of words here.', size: 'xl' }, tall: { camera: { zoom: 0.5 }, words: { say: 'Shorter.', place: 'top left' } } }] },
+    held: { forms, beat: 15, shots: [
+      { beats: 3, form: 'moon', words: { say: 'Wake up in|*', swap: ['Vienna.', 'Berlin.'], every: 3, shots: 2, place: 'middle left', in: 0 } },
+      { beats: 3, form: 'hoop' },
+      { beats: 3, form: 'moon', words: { say: '#', count: [1152, 1440], show: (n) => `${String(Math.floor(n / 60) % 24).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`, in: 0, for: 2 } },
+    ] },
+    beside: { forms, shots: [
+      { beats: 4, form: 'moon', words: { say: 'A long line|of words', size: 'xl', place: 'middle left', in: 0 } },
+      { beats: 4, form: 'moon', words: [{ say: 'Small Hours', in: 0 }, { say: 'Night trains', size: 's', in: 0 }] },
+      { beats: 4, form: 'moon', words: [{ say: 'Small Hours', in: 0 }, { say: 'Night trains from Paris', size: 'm', place: 'bottom right', in: 0 }] },
+    ] },
+    wide: { size: [1080, 1920], beat: 15, forms, shots: [{ beats: 4, form: 'moon', camera: { zoom: 0.5 }, words: 'Upright.', wide: { camera: { zoom: 1.5 }, words: { say: 'On its side.', in: 0 } } }] },
+    poor: { beat: 15, forms, sound: false, shots: [
+      { name: 'rush', beats: 3, form: 'moon', words: { say: 'Far too many words to read|in the time they are up.', in: 0.5, out: 2.5 } },
+      { name: 'stuck', beats: 8, cut: 'hard', words: { say: 'Nothing moves.', in: 0 } },
+      { name: 'gone', beats: 4, cut: 'hard' },
+    ] },
+    moves: { beat: 15, forms, shots: [
+      { beats: 8, form: 'moon', camera: [{ zoom: 1, yaw: 0 }, { at: 2, over: 2, zoom: 3, x: 40 }, { at: 6, over: 1, zoom: 1.5 }] },
+      { beats: 4, form: 'moon' },
+    ] },
+    onward: { beat: 15, shots: [{ beats: 4, form: 'run', camera: { ease: 'still' } }, { beats: 4, form: 'run', camera: { ease: 'still' } }],
+      forms: { run: { fit: false, parts: [sheet({ width: 200, height: 200 })], move: ([x, y, z], t, i, { frame }) => [x + 4 * frame, y, z] } } },
+    drawn: { beat: 15, forms, shots: [
+      { beats: 4, form: 'dot', camera: { zoom: 2, x: 50, y: 20, ease: 'still' }, behind: (pen, { w, h }) => { pen.fillStyle = 'rgb(255, 0, 0)'; pen.fillRect(0, 0, w, h); }, draw: (pen, { f, at }) => log.push([0, f, at(50, 20), at(150, 20, 0)]) },
+      { beats: 4, form: 'dot', draw: (pen, { f, at }) => log.push([1, f, at(0, 0)]) },
+    ] },
+    order: { beat: 15, forms: { near: { fit: false, parts: [dot(100, 0), dot(-100, 1)] }, far: { fit: false, parts: [dot(100, 1), dot(-100, 0)] } }, shots: [{ beats: 2, form: 'near', cut: 'hard' }, { beats: 2, form: 'far', cut: 'hard' }] },
+    faint: { beat: 15, forms: { gone: { parts: [ball({ radius: 100 })], move: ([x, y, z]) => [x, y, z, 0.01] } }, shots: [{ beats: 2, form: 'gone' }] },
+    lit: { beat: 15, forms, shots: [{ beats: 2, form: 'hoop', ground: 'accent' }] },
+    loose: { beat: 15, forms, shots: [{ beats: 8, form: 'moon', draw: (pen) => { globalThis.seen = (globalThis.seen ?? 0) + 1; pen.fillRect(seen % 900, 300, 60, 60); } }] },
+    logo: { beat: 15, shots: [{ beats: 6, words: [{ logo: 'logo.svg', say: 'Overtone', in: 0 }, { say: 'Pianos, at night', size: 's', place: 'bottom right', in: 0 }] }] },
+    turns: { beat: 15, shots: [{ beats: 6, words: [{ say: 'Out on|Friday.', in: 0, out: 2 }, { say: 'Back on|Monday.', in: 2 }] }] },
+    swap: { forms, beat: 15, shots: [{ beats: 6, words: { say: 'Wake up in|*', swap: ['Vienna.', 'Venice.', 'Berlin.'], every: 2, in: 0 } }] },
+  };
+  const wanted = new URLSearchParams(location.search).get('film') ?? 'main';
+  if (films[wanted]) window.film = OK.film(films[wanted]);
+</script>
+</body>
+</html>

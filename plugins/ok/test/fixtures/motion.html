@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-look="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion</title>
+<link rel="stylesheet" href="../../system/dist/ok.tokens.css">
+<link rel="stylesheet" href="../../system/css/ok.css">
+<script src="../../system/js/ok.dots.js"></script>
+<script src="../../system/js/ok.motion.js"></script>
+</head>
+<body>
+<main class="ok-wrap ok-stack" style="--gap: 48px; padding-block: 48px 0">
+  <h1 class="ok-display-l" data-ok="roll"><span>Going up</span><span>slowly</span></h1>
+  <h2 class="ok-display-s" id="auto" data-ok="roll">A headline with no line breaks of its own, long enough to need two or three lines on any screen</h2>
+  <ul data-ok="arrive" class="ok-stack"><li>First</li><li>Second</li><li>Third</li></ul>
+  <p class="ok-display-m"><span id="tick" data-ok="tick" data-to="1200">1,200</span> <span id="money" data-ok="tick" data-to="4.5">£4.5m</span></p>
+  <div data-ok="tabs" class="ok-tabs"><div role="tablist" aria-label="Loans">
+      <button class="ok-tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Out now</button>
+      <button class="ok-tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Due back this week</button>
+      <span class="ok-tabs__indicator" aria-hidden="true"></span></div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1">Three tools are out.</div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2">One is due.</div></div>
+  <div class="ok-actions"><button class="ok-button" id="opener" data-ok-open="#sheet">Reserve</button>
+    <button class="ok-button ok-button--secondary" id="ask" data-ok-open="#modal">Return</button>
+    <button class="ok-button ok-button--tertiary" id="pause" data-ok-play="#field">Pause</button></div>
+  <canvas id="field" data-ok="dots" data-study="open-dot" style="width: 480px; height: 300px"></canvas>
+  <div style="height: 1200px"></div>
+  <div id="depth" data-ok="depth" style="height: 300px">Depth</div>
+  <div style="height: 600px"></div>
+  <ul id="late" data-ok="arrive"><li>Seen late</li></ul>
+</main>
+<aside class="ok-sheet ok-stack" id="sheet" aria-labelledby="st"><h2 class="ok-heading-s" id="st">Reserve</h2><label class="ok-field"><span>Name</span><input id="first"></label><button class="ok-button" id="done" data-ok-close>Done</button></aside>
+<div class="ok-modal ok-stack" id="modal" aria-labelledby="mt"><h2 class="ok-heading-s" id="mt">Return it?</h2><button class="ok-button" data-ok-close>Return</button></div>
+</body></html>

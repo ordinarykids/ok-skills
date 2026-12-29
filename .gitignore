@@ -1,0 +1,11 @@
+# Only the skills are shared. Everything else in this folder is work made with them, and stays here.
+/*
+!/.gitignore
+!/.claude-plugin/
+!/plugins/
+!/README.md
+!/THIRD-PARTY.md
+node_modules/
+.next/
+.DS_Store
+.env*

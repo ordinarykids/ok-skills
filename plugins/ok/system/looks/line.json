@@ -1,0 +1,53 @@
+{
+  "name": "line",
+  "label": "Line",
+  "color": {
+    "backgroundPrimary": "#FDFDFD",
+    "backgroundSecondary": "#F3F3F3",
+    "backgroundInversePrimary": "#1E2227",
+    "backgroundAccent": "#A5DEEF",
+    "contentPrimary": "#1E2227",
+    "contentSecondary": "#6B6F76",
+    "contentInversePrimary": "#FDFDFD",
+    "contentOnAccent": "#1E2227",
+    "borderOpaque": "#D9DADC",
+    "borderSelected": "#1E2227",
+    "focus": "#1E2227",
+    "data": [
+      "#EC392D",
+      "#69B5E0",
+      "#FFC72E",
+      "#84B845",
+      "#873C95"
+    ]
+  },
+  "type": {
+    "family": "'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "weightRegular": 400,
+    "weightMedium": 500,
+    "weightStrong": 700
+  },
+  "shape": {
+    "radiusAction": "40px",
+    "radiusField": "10px",
+    "radiusContainer": "0px",
+    "hairline": "1px"
+  },
+  "imagery": {
+    "style": "geometry",
+    "note": "Fine line work on white, and one small colour accent."
+  },
+  "motion": {
+    "character": "quiet",
+    "typeEnter": "line-roll"
+  },
+  "sound": {
+    "note": "Textures that follow the action: wind, clicks, ground."
+  },
+  "forbid": [
+    "shadow",
+    "gradient",
+    "glass",
+    "bevel"
+  ]
+}
