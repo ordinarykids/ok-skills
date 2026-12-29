@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-look="plain">
+<head><meta charset="utf-8"><title>Weight</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../system/dist/ok.tokens.css"><link rel="stylesheet" href="../../system/css/ok.css">
+<style>.first { position: relative; height: 620px; } .first h1 { position: relative; display: inline-block; margin: 40px 0 0 24px; }</style>
+<script src="../../system/js/ok.motion.js"></script><script src="../../system/js/ok.weight.js"></script>
+</head><body>
+<section class="first"><canvas id="fall" class="ok-weight ok-weight--fill" role="img" aria-label="Balls in a heap"></canvas><h1 class="ok-display-m">Mind the words</h1></section>
+<button class="ok-link" type="button" data-ok-play="#fall">Pause</button>
+<canvas id="pick" class="ok-weight" role="img" aria-label="Two things to choose from"></canvas>
+<script>
+  const count = { drawn: 0, made: 0 }, pressed = [];
+  const fall = OKWeight.mount(document.getElementById('fall'), { avoid: '.first h1', ready: () => count.made++, tick: () => count.drawn++, scene: (t) => { t.tray(0.5); for (let i = 0; i < 12; i++) t.at(i * 0.1, () => t.disc({ name: 'ball', r: 0.6, x: 1 + (i * t.width * 0.31) % (t.width - 2), y: t.height + 1 })); } });
+  const pick = OKWeight.mount(document.getElementById('pick'), { press: (thing) => pressed.push(thing.name), scene: (t) => { t.line(0, 1, 16, 1); t.disc({ name: 'round', r: 1.4, x: 4, y: 2.4 }); t.slab({ name: 'square', w: 2.8, h: 2.8, x: t.width - 3, y: 2.4 }); } });
+</script></body></html>

@@ -82,3 +82,10 @@ test('words printed on a floor are read too, and a film may not end on a panel t
   assert.match(page("[{ at: 0.2, turn: 'a' }, { at: 2.6, turn: 'a' }]").stdout, /"Kept for ninety days and then sold" is up for .* needs/);
   assert.match(page("[{ at: 4, drop: 'a' }, { at: 5, rise: true }]").stdout, /Left on the train \/ Sold/, 'what comes up from below is read as well');
 });
+test('a film may not end while something falls, and words that something lies on are named', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ok-review-')), page = (scene, words) => { const file = join(dir, 'film.html'); writeFileSync(file, `<!doctype html><html data-look="plain"><head><title>x</title><link rel="stylesheet" href="${system}dist/ok.tokens.css"><link rel="stylesheet" href="${system}css/ok.css"><link rel="stylesheet" href="${system}css/ok.film.css">${['dots', 'forms', 'geometry', 'marks', 'motion', 'weight', 'film'].map((n) => `<script src="${system}js/ok.${n}.js"></script>`).join('')}</head><body><script>OK.film({ shots: [{ beats: 6, weight: ${scene}, words: ${words} }] })</script></body></html>`); return spawnSync('node', [tool, file], { encoding: 'utf8' }).stdout; };
+  const bad = page("(t) => { t.line(0, 1, 16, 1); t.slab({ name: 'box', w: 7, h: 3, x: 4, y: 2.5 }); t.at(5, () => t.disc({ name: 'ball', r: 1, x: 12, y: 9 })); }", "{ say: 'Under a box', place: 'bottom left', in: 0, by: 'cut' }");
+  assert.match(bad, /ends while "ball" is still moving/); assert.match(bad, /"Under a box" is under "box"/);
+  const good = page("(t) => { t.line(0, 1, 16, 1); t.at(1, () => t.disc({ name: 'ball', r: 1, x: 12, y: 9 })); }", "{ say: 'All clear', place: 'top left', in: 0.5 }"); assert.doesNotMatch(good, /still moving|is under/);
+  assert.doesNotMatch(page("(t) => { t.line(-90, 1, 90, 1); t.slab({ name: 'stays', w: 2, h: 2, x: 4, y: 2 }); t.disc({ name: 'gone', r: 1, x: 12, y: 2, vx: 14 }); }", "'All clear'"), /still moving/, 'what rolls on out of sight does not matter');
+});

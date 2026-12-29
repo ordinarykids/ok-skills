@@ -2,6 +2,6 @@
   "name": "ok",
   "author": {"name":"Jason"},
   "license": "MIT",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "OK make, OK research, OK design, OK presentation and OK sizzle: one look from a document to a page, a deck and a film."
 }

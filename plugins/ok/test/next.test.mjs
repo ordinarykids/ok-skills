@@ -3,7 +3,7 @@ import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { createServer } from 'node:net';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -16,6 +16,17 @@ let dir, server, browser, base;
 before(async () => {
   dir = mkdtempSync(join(root, 'test', '.next-app-')); // inside the package, so that it finds next and react
   await run('node', [join(root, 'system/tools/new.mjs'), 'next', dir, '--look', 'annual']);
+  await run('node', [join(root, 'system/tools/new.mjs'), 'weight', dir]); mkdirSync(join(dir, 'app/weight'));
+  writeFileSync(join(dir, 'app/weight/page.jsx'), `'use client';
+import { useRef, useState } from 'react';
+import { Weight } from '../../components/ok';
+const heap = (t) => { t.tray(0.5); for (let i = 0; i < 5; i++) t.disc({ name: 'ball', r: 0.7, x: 3 + i * 1.2, y: 6 + i }); };
+const two = (t) => { t.line(0, 1, 16, 1); t.disc({ name: 'yes', r: 1, x: 4, y: 2 }); t.disc({ name: 'no', r: 1, x: 10, y: 2 }); };
+export default function Page() {
+  const table = useRef(null), [many, setMany] = useState(0), [chosen, choose] = useState('none');
+  return <main><h1>Weight</h1><Weight id="heap" scene={heap} label="A heap" onReady={(t) => { table.current = t; globalThis.heap = t; }} onTick={(t) => setMany(t.things.filter((x) => x.name === 'ball').length)} /><button onClick={() => table.current.disc({ name: 'ball', r: 0.5, x: 8, y: 8 })}>Drop one</button><output>{many}</output><Weight id="two" scene={two} label="Two" onPress={(thing) => choose(thing.name)} /><p id="chosen">{chosen}</p></main>;
+}
+`);
   const next = join(root, 'node_modules/next/dist/bin/next');
   await run('node', [next, 'build'], { cwd: dir, env });
   const port = await new Promise((done) => { const s = createServer().listen(0, () => { const { port } = s.address(); s.close(() => done(port)); }); });
@@ -119,4 +130,17 @@ test('a view of the app can be sent as a link, and the place you are at is marke
   assert.equal(await again.page.locator('[data-mark]').count(), count);
   assert.ok(count < 40);
   await again.close();
+});
+
+test('things with weight fall in React, one more can be dropped, and one can be chosen', async () => {
+  const { page, said, asked, close } = await open('/weight');
+  await page.waitForFunction(() => globalThis.heap && !heap.busy, null, { timeout: 15000 }); assert.equal(await page.locator('output').textContent(), '5');
+  await page.getByRole('button', { name: 'Drop one' }).click(); await page.waitForFunction(() => document.querySelector('output').textContent === '6');
+  const two = page.locator('#two'); await two.scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.getElementById('two').okWeight?.table); const box = await two.boundingBox(); await page.mouse.click(box.x + (box.width * 10) / 16, box.y + box.height - (box.width * 2) / 16);
+  await page.waitForFunction(() => document.getElementById('chosen').textContent === 'no');
+  assert.equal(await page.locator('script[src="/_ok/ok.weight.js"]').count(), 1, 'the engine is fetched once for both'); assert.deepEqual(said, []); assert.deepEqual([...new Set(asked)], [base]);
+  await close();
+});
+test('the engine is only fetched where it is used', async () => {
+  const { page, close } = await open('/'); assert.equal(await page.locator('script[src*="ok.weight"]').count(), 0); await close();
 });

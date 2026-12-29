@@ -337,3 +337,13 @@ test('the floor is added to a kit that is there, and loaded before what plays it
     await make('floor', to); assert.equal(readFileSync(join(to, { film: 'film.html', landing: 'index.html', next: 'app/layout.jsx' }[kind]), 'utf8'), page, 'twice is once');
   }
 });
+test('so is weight, and both can be there', async () => {
+  const dir = folder(), make = (...a) => run('new.mjs', ...a), page = (kind) => readFileSync(join(dir, kind, { film: 'film.html', landing: 'index.html', next: 'app/layout.jsx' }[kind]), 'utf8');
+  assert.match((await make('weight', dir)).stderr, /There is no kit/);
+  for (const kind of ['film', 'landing', 'next']) {
+    const to = join(dir, kind); await make(kind, to); assert.equal((await make('floor', to)).status, 0); const said = await make('weight', to); assert.equal(said.status, 0, said.stderr); assert.match(said.stdout, /ok\.weight\.js/);
+    for (const name of ['floor', 'weight']) assert.equal(page(kind).match(new RegExp(`ok\\.${name}\\.js`, 'g'))?.length ?? 0, kind === 'next' ? 0 : 1, `${kind} ${name}`);
+    if (kind === 'film') assert.ok(page(kind).indexOf('ok.weight.js') < page(kind).indexOf('ok.film.js')); const was = page(kind); await make('weight', to); assert.equal(page(kind), was, 'twice is once');
+  }
+  const kit = join(dir, 'film', '_ok', 'ok.weight.js'); writeFileSync(kit, 'old'); assert.match((await make('update', join(dir, 'film'))).stdout, /ok\.weight\.js/); assert.ok(readFileSync(kit, 'utf8').startsWith('/* OK weight'));
+});

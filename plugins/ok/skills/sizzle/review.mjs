@@ -31,9 +31,9 @@ async function watch(step) {
     const scene = JSON.stringify([p.swell?.r ?? 0, p.screen?.image, p.screen?.scale, p.leaving?.length ?? 0, p.flat?.show]);
     const across = (axis) => { const all = seen.map((d) => d[axis]).sort((a, b) => a - b); return all.length ? all[Math.floor(all.length * 0.95)] - all[Math.floor(all.length * 0.05)] : 0; };
     looks.push({
-      n, shot: p.shot, panels: p.panels ?? [], dots: seen.length, going, wide: across(0) / W, high: across(1) / H, screen: Boolean(p.screen || p.media || p.flat), swell: Boolean(p.swell),
+      n, shot: p.shot, panels: p.panels ?? [], falling: p.falling ?? [], dots: seen.length, going, wide: across(0) / W, high: across(1) / H, screen: Boolean(p.screen || p.media || p.flat), swell: Boolean(p.swell),
       moving: !last || last.shot !== p.shot || p.media || p.flat?.moves || said !== last.said || scene !== last.scene || (count > 0 && moved / count / unit > 0.03 * step),
-      words: p.words.map(({ text, say, home, shown, size, left, right, top, bottom }) => ({ key: `${home} ${say.includes('*') ? text : say}`, text, shown, size, left: left / W, right: right / W, top: top / H, bottom: bottom / H })),
+      words: p.words.map(({ text, say, home, shown, size, left, right, top, bottom, under }) => ({ under, key: `${home} ${say.includes('*') ? text : say}`, text, shown, size, left: left / W, right: right / W, top: top / H, bottom: bottom / H })),
     });
     last = { shot: p.shot, dots: p.dots, said, scene };
   }
@@ -73,10 +73,13 @@ async function main() {
     for (const l of looks) for (const { text, still } of l.panels) if (text && still) { const e = printed.get(text) ?? printed.set(text, { text, from: l.n, all: 0, shots: new Set() }).get(text); e.all += STEP; e.shots.add(l.shot); }
     for (const { text, from, all } of printed.values()) { const needs = 0.4 + 0.28 * text.trim().split(/\s+/).length, has = all / fps; if (has < needs - 0.05) say(from, undefined, `"${text}" is up for ${has.toFixed(1)} s and needs ${needs.toFixed(1)}. Leave the panel lying flat for longer, or say less.`); }
     if (looks.at(-1).panels.some((p) => !p.still)) say(frames - 1, undefined, `The film ends while "${looks.at(-1).panels.find((p) => !p.still).name}" is still turning. Start it sooner, or make the shot longer.`);
+    if (looks.at(-1).falling.length) say(frames - 1, undefined, `The film ends while "${looks.at(-1).falling[0]}" is still moving. Drop it sooner, or make the shot longer.`);
     for (const { text, from, to } of lines.values()) {
       const needs = 0.4 + 0.28 * text.trim().split(/\s+/).length, has = (to - from) / fps;
       if (has < needs - 0.05) say(from, undefined, `"${text}" is up for ${has.toFixed(1)} s and needs ${needs.toFixed(1)}. Hold it longer, or say less.`);
     }
+    // Something with weight that lies over words, or passes over them slowly.
+    for (const key of lines.keys()) for (const [a, b] of runs((l) => l.words.some((w) => w.key === key && w.shown > 0.9 && w.under))) if (b - a > 0.35 * fps) { const w = looks.find((l) => l.n === a).words.find((w) => w.key === key); say(a, b, `"${w.text}" is under "${w.under}". Move one of them, or drop it somewhere else.`); }
     const odd = new Set();
     for (const l of looks) for (const [i, w] of l.words.entries()) {
       if (w.shown < 0.95) continue;

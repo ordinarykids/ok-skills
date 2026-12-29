@@ -64,7 +64,7 @@ test('marks change on the beat', async () => {
   await close();
 });
 
-for (const [film, says] of [['unknown', /spaghetti/], ['unmarked', /swoosh/], ['both', /one of form, geometry, mark or floor/], ['rushed', /through/]])
+for (const [film, says] of [['unknown', /spaghetti/], ['unmarked', /swoosh/], ['both', /one of form, geometry, mark, floor or weight/], ['rushed', /through/]])
   test(`flat drawings: ${film} is explained`, async () => {
     const { errors, close } = await openFixtureErrors(film);
     assert.match(errors.join(), says);

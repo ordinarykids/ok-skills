@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-look="plain">
+<head><meta charset="utf-8"><title>Weight film</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../system/dist/ok.tokens.css"><link rel="stylesheet" href="../../system/css/ok.css"><link rel="stylesheet" href="../../system/css/ok.film.css">
+<script src="../../system/js/ok.dots.js"></script><script src="../../system/js/ok.forms.js"></script><script src="../../system/js/ok.geometry.js"></script><script src="../../system/js/ok.marks.js"></script><script src="../../system/js/ok.motion.js"></script><script src="../../system/js/ok.weight.js"></script><script src="../../system/js/ok.film.js"></script>
+</head><body><script>
+const ball = (t) => { t.line(-20, 1, 40, 1); t.disc({ name: 'ball', r: 1.5, x: t.width * 0.7, y: 8 }); };
+const twice = (t) => { ball(t); t.at(3.5, () => t.slab({ name: 'second', w: 2, h: 2, x: 4, y: 8 })); };
+const film = OK.film({ beat: 15, shots: [
+  { name: 'falls', beats: 5, weight: ball, words: [{ say: 'Before', place: 'top left', in: 0, out: 'ball lands', by: 'cut' }, { say: 'After', place: 'top left', in: 'ball lands', by: 'cut' }], sound: { play: 'switch', at: 'ball lands' } },
+  { name: 'takes over', beats: 4, ground: 'inverse', cut: 'swell', from: 'ball', weight: { scene: (t) => { ball(t); t.at(2, () => t.slab({ name: 'late', w: 2, h: 1, x: 3, y: 9 })); }, view: (beat) => ({ zoom: 1 + beat / 4 }) }, tall: { weight: { scene: ball } }, words: 'Under it.' },
+  { name: 'goes on', beats: 3, ground: 'plain', cut: 'hard', weight: { scene: twice, from: 0 } },
+  { name: 'and on', beats: 4, cut: 'hard', weight: { scene: twice, from: 3 }, words: { say: 'Second', place: 'top left', in: 'second lands', by: 'cut' } },
+] });
+</script></body></html>

@@ -31,7 +31,7 @@ Sound is made in code from the film itself: a chord for each shot, a pulse on th
 - Leave a hole before the turn: half a beat with only air makes the next sound twice as large.
 - The last sound belongs to the last thing seen. Then let it ring.
 
-Cuts, words, taps on a filmed screen, and everything a floor does have theirs already. `sound: false` inside `floor` quiets its knocks. `sound: false` inside `screen` quiets the taps.
+Cuts, words, taps on a filmed screen, everything a floor does and everything that lands with weight have theirs already. `sound: false` inside `floor` or `weight` quiets its knocks, and `loud: 0.5` inside `weight` softens them. `at` can be the moment something lands: `at: 'bean lands'`. `sound: false` inside `screen` quiets the taps.
 
 ## A supplied track
 

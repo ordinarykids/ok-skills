@@ -65,8 +65,10 @@
       const length = round((beats += shot.beats) * beat) - clock;
       if (!(length > 0)) stop('needs beats, how long it lasts.');
       const flat = flatten(shot, stop, i === 0);
-      if ([flat, shot.form !== undefined, shot.floor].filter(Boolean).length > 1) stop('a shot is one of form, geometry, mark or floor. Give the other a shot of its own.');
+      if ([flat, shot.form !== undefined, shot.floor, shot.weight].filter(Boolean).length > 1) stop('a shot is one of form, geometry, mark, floor or weight. Give the other a shot of its own.');
       if (shot.floor && !globalThis.OKFloor) stop('load ok.floor.js before the film. "new.mjs floor <dir>" puts it in the kit.');
+      if (shot.weight && !globalThis.OKWeight) stop('load ok.weight.js before the film. "new.mjs weight <dir>" puts it in the kit.');
+      const weights = shot.weight && weighed(shot, length / FPS, stop);
       if (shot.form !== undefined && shot.form !== 'stop' && !Object.hasOwn(built, shot.form)) stop(`unknown form: ${shot.form}. Choose ${[...Object.keys(built), 'stop'].join(', ')}.`);
       const ground = shot.ground ?? (i ? asked[i - 1].ground : undefined) ?? 'plain';
       asked[i] = shot = { ...shot, ground };
@@ -79,7 +81,7 @@
       if (cut === 'morph' && !(shot.form && before.form) && !turns) stop('a morph needs a form on both sides of it, or geometry on both.');
       if (cut === 'through' && (flat || shots_.at(-1).flat)) stop('through goes into a scene of dots. Cut a flat drawing with morph, swell or hard.');
       const joined = (a, b) => (Array.isArray(a) || Array.isArray(b) ? b ?? a : { ...a, ...b }); // a list of moves is replaced whole
-      const versions = [shot.wide, shot.tall].map((own) => ({ ...shot, ...own, camera: joined(shot.camera, own?.camera) })).map((each) => { // one for each way up
+      const versions = [shot.wide, shot.tall].map((own) => ({ ...shot, ...own, camera: joined(shot.camera, own?.camera) })).map((each, way) => { // one for each way up
         const [camera = {}, ...later] = list(each.camera);
         for (const set of [camera, ...later]) {
           for (const key of Object.keys(set)) if (!Object.hasOwn(REST, key) && !['ease', 'place', ...(set === camera ? [] : ['at', 'over'])].includes(key)) stop(`unknown camera setting: ${key}. Choose ${['place', 'ease', ...Object.keys(REST).slice(0, 8)].join(', ')}.`);
@@ -98,7 +100,7 @@
           if (!PLACES.includes(place)) stop(`unknown place: ${place}. Choose ${PLACES.join(', ')}.`);
           if (w.shots !== undefined && !(Number.isInteger(w.shots) && w.shots > 0 && i + w.shots <= asked.length)) stop('shots, how many shots the words stay up for, is a whole number that fits in the film.');
           if (w.size && !SIZES[w.size]) stop(`unknown size: ${w.size}. Choose ${Object.keys(SIZES).join(', ')}.`);
-          return { size: 'l', by: 'line', ...w, place, from: round((w.in ?? 0.5) * beat), until: w.out === undefined ? undefined : round(w.out * beat) };
+          return { size: 'l', by: 'line', ...w, place, from: timed(w.in ?? 0.5, weights?.[way], stop), until: w.out === undefined ? undefined : timed(w.out, weights?.[way], stop) };
         });
         return { camera, moves, words };
       });
@@ -108,7 +110,7 @@
       const start = clock;
       clock += length;
       shots_.push({ length, screen, flat });
-      return { ...shot, floor: undefined, floors: shot.floor && [shot.floor, shot.tall?.floor ?? shot.floor].map((f) => laid(f, stop)), index: i, name: shot.name ?? shot.form ?? flat?.show[0] ?? (shot.floor && `floor ${i + 1}`) ?? `shot ${i + 1}`, flat, turns, start, end: clock, length, cut, over, versions, screen, energy: shot.energy ?? null };
+      return { ...shot, floor: undefined, floors: shot.floor && [shot.floor, shot.tall?.floor ?? shot.floor].map((f) => laid(f, stop)), weight: undefined, weights, heard: list(shot.sound).map((cue) => ({ ...cue, at: timed(cue.at ?? 0, weights?.[size[1] > size[0] ? 1 : 0], stop) })), index: i, name: shot.name ?? shot.form ?? flat?.show[0] ?? (shot.floor && `floor ${i + 1}`) ?? (shot.weight && `weight ${i + 1}`) ?? `shot ${i + 1}`, flat, turns, start, end: clock, length, cut, over, versions, screen, energy: shot.energy ?? null };
     });
     // A floor, from ok.floor.js, with its plan in beats. It is made once its colours are known.
     function laid(floor, stop) {
@@ -127,6 +129,34 @@
       const at = shot.start + round(a.at * FPS), pitch = 0.8 + 0.1 * ((n * 7) % 5), soft = 1 / sqrt(max(1, OKFloor.read(shot.floors[0]).acts.length / 5));
       return ({ turn: [['whoosh', 0, 0.18], ['thud', 16, 0.5]], open: [['tap', 2, 0.35], ['thud', 6 + round((a.for ?? 1.6) * FPS), 0.3]], drop: [['whoosh', 0, 0.14], ['thud', 20, 0.45]], burst: [['drop', 0, 0.5]], stand: [['pluck', 8, 0.2]], loosen: [['tap', 14, 0.5]], rise: [['rise', 0, 0.4], ['thud', round((a.over ?? 0.8) * FPS), 0.8]] }[a.verb] ?? []).map(([play, late, level]) => ({ play, at: at + late, level: level * soft, pitch, ...(['whoosh', 'rise'].includes(play) && { for: 1 }) }));
     }).filter((c) => c.at < shot.end);
+    // Things with weight, from ok.weight.js: one table for each way up. It is worked out in full when it is first needed.
+    function weighed(shot, seconds, stop) {
+      const native = size[1] > size[0] ? 1 : 0, plain = (w) => (typeof w === 'function' ? { scene: w } : w), face = getComputedStyle(document.documentElement).getPropertyValue('--ok-font').trim() || 'sans-serif';
+      return [shot.wide, shot.tall].map((mine, way) => {
+        const own = plain(mine?.weight), asked = own ?? plain(shot.weight), across = asked.across ?? ((own ? way : native) ? 9 : 16), height = across * (way === native ? size[1] / size[0] : way ? 16 / 9 : 9 / 16), from = ((asked.from ?? 0) * beat) / FPS; // how long it has been going when the shot begins
+        let run;
+        const of = { ...asked, across, face, from, get run() { try { return (run ??= OKWeight.record(asked.scene, from + seconds, { width: across, height, beat: beat / FPS, face })); } catch (e) { return stop(e.message.replace(/^weight: /, 'its weight: ')); } } };
+        if (way === native) void of.run; // so that a mistake in it is found now
+        return of;
+      });
+    }
+    // A time in beats, as frames. In a shot with weight it may be the moment something happens: 'page lands', 'ring hits page'.
+    function timed(time, weight, stop) {
+      if (typeof time !== 'string') return round(time * beat);
+      if (!weight) stop(`"${time}" is a moment in a shot with weight. Here, give the beat.`);
+      const { run } = weight; // its own mistakes are said on their own
+      try { return round((OKWeight.when(run, time, weight.from) - weight.from) * FPS); } catch (e) { return stop(e.message.replace(/^weight: /, '')); }
+    }
+    const frameOf = (shot, frame) => { const it = shot.weights[tall ? 1 : 0], at = max(0, frame - shot.start); return { pose: it.run.at(at + it.from * FPS), look: { w: W, h: H, width: it.across, face: it.face, view: typeof it.view === 'function' ? it.view(at / beat) : it.view } }; };
+    const fall = (shot, pen, frame) => { const { pose, look } = frameOf(shot, frame); OKWeight.paint(pen, pose, { ...look, ink: shot.ink, ground: shot.groundColor, tint: shot.accent }); };
+    const landings = (shot) => { const it = shot.weights?.[size[1] > size[0] ? 1 : 0]; return !it || it.sound === false ? [] : OKWeight.knocks(it.run, { from: it.from, until: it.from + (shot.end - shot.start - 1) / FPS, most: it.most, loud: it.loud, width: it.across }).map((cue) => ({ ...cue, at: shot.start + round((cue.at - it.from) * FPS) })); };
+    // Which thing lies over some words, if one does. Words set to turn over where they are covered may be.
+    const covered = (shot, lines, it) => {
+      if (!shot.weights || getComputedStyle(it.el).mixBlendMode !== 'normal') return null;
+      const { pose, look } = frameOf(shot, now), found = {}; let all = 0;
+      for (const { box: b } of lines) for (let i = 0.5; i < 16; i++) for (let j = 0.5; j < 4; j++) { all++; const thing = OKWeight.over(pose, b.left + ((b.right - b.left) * i) / 16, b.top + ((b.bottom - b.top) * j) / 4, look); if (thing) found[thing.name] = (found[thing.name] ?? 0) + 1; }
+      const [most] = Object.entries(found).sort((a, b) => b[1] - a[1]); return most && most[1] / all > 0.03 ? most[0] : null;
+    };
     // A flat drawing: one of the arrangements in ok.geometry.js, or a mark from ok.marks.js, or several in turn.
     function flatten(shot, stop, opens) { // the first frame is the film's own picture, so what opens it is there at once
       const kind = shot.geometry !== undefined ? 'geometry' : shot.mark !== undefined ? 'mark' : null;
@@ -482,6 +512,8 @@
     function seed(shot) {
       const from = shot.before, at = shot.start - shot.over;
       if (from.screen?.pointer && from.screen.plate.pointer.length) return 'pointer';
+      if (typeof shot.from === 'string') { if (!from.weights) throw new Error(`${shot.name}: from: '${shot.from}' is the name of something with weight in the shot before, and there is none. Give a place: from: [0.7, 0.4].`); const { pose, look } = frameOf(from, at), s = OKWeight.spot(pose, shot.from, look); if (!s) throw new Error(`${shot.name}: nothing in ${from.name} is called ${shot.from}.`); return [s.x, s.y, s.r]; } // as large as the thing is, so that it becomes the ground
+      if (from.weights && shot.from) return [shot.from[0] * W, shot.from[1] * H, 0];
       if (from.form === 'stop' || (!from.form && from.stop)) return 'stop';
       if (!from.form) return null;
       const [ax, ay] = shot.from ?? [0.5, 0.5];
@@ -584,7 +616,7 @@
       } else if (shot.form) out.dots = seen(shot, frame, out.camera);
       if (next?.cut === 'swell' && frame === whole && frame >= next.start - next.over) {
         const k = (frame - next.start + next.over + 1) / next.over;
-        const [x, y, r] = next.seed === 'pointer' ? (({ x, y, r }) => [x, y, r])(screenAt(shot, frame).point) : next.seed === 'stop' ? [shot.stop?.x ?? W / 2, shot.stop?.y ?? H / 2, shot.stop?.r ?? 0] : next.seed === null ? [W / 2, H / 2, 0] : out.dots[next.seed];
+        const [x, y, r] = next.seed === 'pointer' ? (({ x, y, r }) => [x, y, r])(screenAt(shot, frame).point) : next.seed === 'stop' ? [shot.stop?.x ?? W / 2, shot.stop?.y ?? H / 2, shot.stop?.r ?? 0] : next.seed === null ? [W / 2, H / 2, 0] : Array.isArray(next.seed) ? next.seed : out.dots[next.seed];
         const whole = max(...[[0, 0], [W, 0], [0, H], [W, H]].map(([a, b]) => hypot(a - x, b - y))) * 1.02;
         out.swell = { x, y, r: r + (whole - r) * clamp(k) ** 3, shot: next, picture: picture(next, frame) };
       }
@@ -601,6 +633,7 @@
       const own = (how) => { if (!info || !shot[how]) return; pen.save(); shot[how](pen, info); pen.restore(); };
       if (camera && shot.flat) drawFlat(shot, pen, now);
       if (camera && shot.floors) walk(shot, pen, now);
+      if (camera && shot.weights) fall(shot, pen, now);
       own('behind');
       for (const dots of sets) if (dots.length) OKDots.stamp(pen, dots.filter(([x, y, r]) => x > -r && y > -r && x < W + r && y < H + r), 1, 0, 0, shot.ink, shot.accent);
       if (shot.screen) pointer(shot, pen);
@@ -683,7 +716,7 @@
       .flatMap(([play, times, level]) => times.map((at) => ({ play, level, at: start + round((at / screen.plate.fps - screen.from) / screen.speed * FPS) }))).filter((cue) => cue.at >= start && cue.at < end);
     const score = {
       fps: FPS, beat, frames, sound,
-      shots: shots.map((shot) => [shot, shot]).map(([{ name, start, end, cut, over, energy, ground, form, flat, media, sound: cues, screen, versions, draw, behind }, shot]) => ({ name, own: Boolean(draw || behind || shot.floors), type: !form && !flat && !shot.floors && !screen && !media && versions[0].words.some((w) => w.size === 'fill' || w.size === 'xl'), flat: flat?.show.join(', ') ?? null, start, end, cut, over, energy, ground, form: form ?? null, cues: [...list(cues).map((cue) => ({ ...cue, at: start + round((cue.at ?? 0) * beat) })), ...touched(screen, start, end), ...knocks(shot)] })),
+      shots: shots.map((shot) => [shot, shot]).map(([{ name, start, end, cut, over, energy, ground, form, flat, media, heard, screen, versions, draw, behind }, shot]) => ({ name, own: Boolean(draw || behind || shot.floors || shot.weights), type: !form && !flat && !shot.floors && !shot.weights && !screen && !media && versions[0].words.some((w) => w.size === 'fill' || w.size === 'xl'), flat: flat?.show.join(', ') ?? null, start, end, cut, over, energy, ground, form: form ?? null, cues: [...heard.map((cue) => ({ ...cue, at: start + cue.at })), ...touched(screen, start, end), ...knocks(shot), ...landings(shot)] })),
       words: shots.flatMap((shot) => shot.versions[size[1] > size[0] ? 1 : 0].words.map((w) => ({ at: shot.start + w.from, lines: w.say.split('|').length, size: w.size, count: Boolean(w.count), for: w.for ?? min(3, (shot.length / beat) * 0.5) }))),
     };
 
@@ -740,10 +773,12 @@
         const { camera, dots, leaving, swell, shot, said } = shown;
         const words = [...said].flatMap(([, all]) => all).filter((w) => w.shown > 0).map(({ it, lines, text, shown: here }) => ({
           text, say: it.say, home: it.home.index, shown: here, size: it.size, px: it.px,
-          left: min(...lines.map((l) => l.box.left)), right: max(...lines.map((l) => l.box.right)), top: min(...lines.map((l) => l.box.top)), bottom: max(...lines.map((l) => l.box.bottom)), lines: lines.map((l) => l.box),
+          left: min(...lines.map((l) => l.box.left)), right: max(...lines.map((l) => l.box.right)), top: min(...lines.map((l) => l.box.top)), bottom: max(...lines.map((l) => l.box.bottom)), lines: lines.map((l) => l.box), under: covered(shot, lines, it),
         }));
         const panels = (shot.floors && shot.floor?.says()) || [];
-        return { frame: now, shot: shot.name, panels, media: Boolean(shot.media), flat: shot.flat && { show: shot.flat.show[min(shot.flat.show.length - 1, max(0, floor((now - shot.start) / shot.flat.every)))], moves: shot.flat.kind === 'geometry' && shot.flat.loop > 0, box: shot.flat.box }, ground: getComputedStyle(shot.el).getPropertyValue('--film-ground').trim(), camera, dots, leaving, words, swell: swell && { x: swell.x, y: swell.y, r: swell.r }, stop: shot.stop,
+        // What still moves, where it can be seen.
+        const falling = []; if (shot.weights) { const { pose, look } = frameOf(shot, now); for (const p of pose) if (p.moves && !falling.includes(p.name)) { const s = OKWeight.spot([p], p.name, look), r = hypot(p.w ?? 0, p.h ?? 0) ? s.r * 2 : s.r; if (s.x > -r && s.x < W + r && s.y > -r && s.y < H + r) falling.push(p.name); } }
+        return { frame: now, shot: shot.name, panels, falling, media: Boolean(shot.media), flat: shot.flat && { show: shot.flat.show[min(shot.flat.show.length - 1, max(0, floor((now - shot.start) / shot.flat.every)))], moves: shot.flat.kind === 'geometry' && shot.flat.loop > 0, box: shot.flat.box }, ground: getComputedStyle(shot.el).getPropertyValue('--film-ground').trim(), camera, dots, leaving, words, swell: swell && { x: swell.x, y: swell.y, r: swell.r }, stop: shot.stop,
           screen: shot.screen && (({ s, x, y, image, point, names }) => ({ image, scale: s, box: { x, y, w: shot.screen.plate.size[0] * s, h: shot.screen.plate.size[1] * s }, point, sees: names() }))(screenAt(shot, now)) };
     }
   }

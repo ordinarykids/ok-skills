@@ -736,6 +736,11 @@ a[data-part] { text-decoration: underline; text-decoration-color: var(--ok-spot)
 .ok-floor[data-up] img { visibility: hidden; }
 @media (max-width: 759px) { .ok-floor { aspect-ratio: var(--tall); } }
 
+/* Things with weight, from ok.weight.js. --fill lies behind the words of a block that has position: relative. */
+.ok-weight { display: block; width: 100%; aspect-ratio: var(--wide, 16 / 9); touch-action: pan-y; }
+.ok-weight--fill { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+@media (max-width: 759px) { .ok-weight:not(.ok-weight--fill) { aspect-ratio: var(--tall, 9 / 14); } }
+
 .ok-hatch { position: relative; display: flex; flex-direction: column; border: 1px solid var(--ok-content-primary); }
 .ok-hatch > button { min-height: 64px; padding: var(--ok-space-4); border: 0; border-radius: 0; background: var(--ok-background-primary); color: var(--ok-content-primary); font: inherit; text-align: left; cursor: pointer; }
 .ok-hatch__under { padding: var(--ok-space-4); background: var(--ok-background-inverse-primary); color: var(--ok-content-inverse-primary); }

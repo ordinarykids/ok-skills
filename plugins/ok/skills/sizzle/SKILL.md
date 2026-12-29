@@ -52,7 +52,7 @@ node ${CLAUDE_PLUGIN_ROOT}/system/tools/new.mjs film ok/<project>/reel --look <n
 
 If you were given a folder, use it in place of `ok/<project>/reel`. This makes `film.html`, with the system beside it in `_ok/`. Replace everything in it.
 
-Choose the drawings first, or a floor if things in this film open, turn over or fall (`floor` in `references/shots.md`), from `${CLAUDE_PLUGIN_ROOT}/skills/design/references/geometry.md`: `geometry` and `mark` in `references/shots.md`. Take them from one kind, so that each can turn into the next. Reach for a scene of dots only for something that is many, or deep, or moving through space. Put them in `film.html` as its shots, without words yet, and look at one full-size frame of each:
+Choose the drawings first, or a floor if things in this film open, turn over or fall (`floor` in `references/shots.md`), or things with weight if they drop, pour, balance or knock each other over (`weight`, same place), from `${CLAUDE_PLUGIN_ROOT}/skills/design/references/geometry.md`: `geometry` and `mark` in `references/shots.md`. Take them from one kind, so that each can turn into the next. Reach for a scene of dots only for something that is many, or deep, or moving through space. Put them in `film.html` as its shots, without words yet, and look at one full-size frame of each:
 
 ```bash
 node ${CLAUDE_PLUGIN_ROOT}/skills/sizzle/render.mjs film.html try-1.png --frame 45,160,300

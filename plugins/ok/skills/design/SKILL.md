@@ -1,6 +1,6 @@
 ---
 name: design
-description: Use when asked to prototype a screen, app or flow, mock something up in React or Next.js, make a look and feel, design a landing page, site or editorial page, lay out content, cards, carousels or a footer, draw geometric patterns, marks or annotated figures, make a page whose panels flip, open or fall, make a motion study or motion graphic, write interface or marketing copy, make a still for social or print, or turn a mood board or brand into a look. Works in the OK looks (Plain, Annual, Paper, Ink, Lime, Line) or a project's own.
+description: Use when asked to prototype a screen, app or flow, mock something up in React or Next.js, make a look and feel, design a landing page, site or editorial page, lay out content, cards, carousels or a footer, draw geometric patterns, marks or annotated figures, make a page whose panels flip, open or fall, or where things drop, pile up, tip and can be thrown with real weight, make a motion study or motion graphic, write interface or marketing copy, make a still for social or print, or turn a mood board or brand into a look. Works in the OK looks (Plain, Annual, Paper, Ink, Lime, Line) or a project's own.
 ---
 
 # OK design
@@ -44,7 +44,7 @@ Finish this sentence: *"When the person ___, the ___ becomes ___."* It names som
 - In a **working screen**, it belongs to the one setting, number or list that matters most. The rest is type, rows and space.
 - In a **flow**, it is one thing that stays through every step and changes with each choice. Build the steps with `data-ok="steps"` in `references/components.md`.
 
-Read `references/geometry.md` now and choose the picture, or decide that type carries it alone. When the subject has an underside (what is hidden, what comes due, a question and its answer), read `references/floor.md`: the page itself can open. Then add **three or four small ones**: a number that follows, a grid that re-sorts, a tile that turns, a word that rolls over.
+Read `references/geometry.md` now and choose the picture, or decide that type carries it alone. When the subject has an underside (what is hidden, what comes due, a question and its answer), read `references/floor.md`: the page itself can open. When it has amounts, or one thing sets off another (what is heavier, what piles up, what tips the balance), read `references/weight.md`: things can fall, and be picked up. Then add **three or four small ones**: a number that follows, a grid that re-sorts, a tile that turns, a word that rolls over.
 
 ## 3. Compose
 
@@ -109,6 +109,7 @@ Give the bundled file from `dist/`, which opens anywhere with nothing else. For 
 | `components.md` | Before writing any markup |
 | `react.md` | The piece is a React or Next.js app |
 | `floor.md` | Something should flip, open, fall through or stand up out of the page |
+| `weight.md` | Things should drop, roll, pile up, pour, balance or be thrown |
 | `forms.md` | Only for dots in depth, in a film or a study |
 | `voice.md` | Before writing any words |
 | `micro-interactions.md` | At step 4, or when anything moves |

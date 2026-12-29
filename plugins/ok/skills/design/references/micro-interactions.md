@@ -45,7 +45,7 @@ You get these by using the components. Add nothing.
 | Dots in space | `OK.form(canvas, { forms, show })`, see `forms.md` | A film or a study that needs depth and a crowd of points. | Holds still |
 | Row of choices | `data-ok="picks"` on `.ok-picks` | Three to six choices that change something in view. Sends `ok-pick`. | The mark jumps |
 | Word swap | `OK.swap(line, 'Friday.')` | A choice changes the one word that matters. Leave a quarter of a line clear below it. While something is dragged, set the text directly. | Set at once |
-| Pause | `<button class="ok-link" data-ok-play="#field">Pause</button>` | Always, beside a form, a study or a floor that plays for more than five seconds. Where Pause would mean something else, such as sound, start the form with `playing: false` so it moves only when used. | Reads Play |
+| Pause | `<button class="ok-link" data-ok-play="#field">Pause</button>` | Always, beside a form, a study, a floor or a table of falling things that plays for more than five seconds. Where Pause would mean something else, such as sound, start the form with `playing: false` so it moves only when used. | Reads Play |
 | Scroll depth | `data-ok="depth"`, then use `var(--ok-progress)` (0 to 1) in CSS | One element should drift as it passes. Move it under 40px. | Fixed at 0.5 |
 
 Mark the expressive moment with `data-ok-moment`. If a page has more than one screenful of ideas, give each section `data-view="Name"`; each view gets at most one moment. Most views should have none.
@@ -54,7 +54,7 @@ After adding markup from script, call `OK.init(container)`. To replay something,
 
 ## The large one
 
-The expressive moment is the headline in motion, one large arrangement or figure that answers what the person does, or a floor whose panels open. `geometry.md` is how to choose a picture, and `floor.md` says when the page itself should move.
+The expressive moment is the headline in motion, one large arrangement or figure that answers what the person does, a floor whose panels open, or things with weight. `geometry.md` is how to choose a picture, `floor.md` says when the page itself should move, and `weight.md` when things should fall.
 
 - **It behaves like the subject.** Things that overlap, repeat, bend, accumulate or go missing. Someone could say what it is *doing* with the words covered.
 - **It answers the hand.** Pointing at a row, moving a slider or changing a setting changes the picture, and the one word that matters rolls over with it. The person can always see that they did it.

@@ -3,6 +3,7 @@
 //   node new.mjs next DIR --look plain    a Next.js app: a page, an app screen, and the parts as React components
 //   node new.mjs deck DIR --template keynote    a slide deck: deck.html, and deck.js, the outline you write
 //   node new.mjs floor DIR               adds the floor, ok.floor.js, to a kit that is there: panels that turn over and open
+//   node new.mjs weight DIR              adds weight, ok.weight.js, to a kit that is there: flat things that fall and roll
 //   node new.mjs update DIR              brings the kit in DIR up to date. Every page there may look different after it
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,7 +16,7 @@ const skills = join(system, '..', 'skills');
 const KINDS = ['prototype', 'landing', 'board', 'motion-study', 'film', 'next', 'deck'];
 const DECKS = ['pitch', 'readout', 'showcase', 'keynote'];
 const SHARED = ['dist/ok.tokens.css', 'css/ok.css', 'js/ok.motion.js', 'js/ok.dots.js', 'js/ok.forms.js', 'js/ok.geometry.js', 'js/ok.notation.js', 'js/ok.marks.js'];
-const FILM = ['css/ok.film.css', 'js/ok.film.js'], DECK = ['css/ok.deck.css', 'js/ok.deck.js'], FLOOR = 'js/ok.floor.js';
+const FILM = ['css/ok.film.css', 'js/ok.film.js'], DECK = ['css/ok.deck.css', 'js/ok.deck.js'], ENGINES = { floor: 'js/ok.floor.js', weight: 'js/ok.weight.js' }; // only where they are used
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -26,29 +27,30 @@ const stop = (message, code = 1) => {
   process.exit(code);
 };
 const [kind, dir] = positionals;
-if (!kind || !dir) stop(`usage: new.mjs <${KINDS.join('|')}> <dir> [--look <name or path.json>] [--name <name>] [--template <pitch|readout|showcase|keynote>]\n       new.mjs floor <dir>\n       new.mjs update <dir>`, 2);
-const app = kind === 'next' || (['update', 'floor'].includes(kind) && existsSync(join(dir, 'public', '_ok')));
+if (!kind || !dir) stop(`usage: new.mjs <${KINDS.join('|')}> <dir> [--look <name or path.json>] [--name <name>] [--template <pitch|readout|showcase|keynote>]\n       new.mjs floor <dir>\n       new.mjs weight <dir>\n       new.mjs update <dir>`, 2);
+const app = kind === 'next' || (['update', ...Object.keys(ENGINES)].includes(kind) && existsSync(join(dir, 'public', '_ok')));
 const kit = app ? join(dir, 'public', '_ok') : join(dir, '_ok');
 const inKit = (file) => join(kit, file.split('/').pop());
 const older = (files) => files.filter((file) => existsSync(inKit(file)) && !readFileSync(inKit(file)).equals(readFileSync(join(system, file))));
-if (kind === 'floor') {
+if (Object.hasOwn(ENGINES, kind)) {
+  const engine = ENGINES[kind], tag = `<script src="_ok/ok.${kind}.js"></script>`;
   if (!existsSync(inKit(SHARED[0]))) stop(`There is no kit in ${dir}. Start a page there first.`);
-  copyFileSync(join(system, FLOOR), inKit(FLOOR));
+  copyFileSync(join(system, engine), inKit(engine));
   // Before whatever plays it. A page of any other kind loads it after its own scripts.
-  const pages = app ? [] : readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => join(dir, f)), done = []; // in a Next.js app the Floor part loads it when it is needed
+  const pages = app ? [] : readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => join(dir, f)), done = []; // in a Next.js app the Floor or Weight part loads it when it is needed
   for (const page of pages) {
-    const text = readFileSync(page, 'utf8'); if (/ok\.floor/.test(text)) continue;
-    const next = text.replace(/<script src="_ok\/ok\.(film|deck)\.js"><\/script>/, '<script src="_ok/ok.floor.js"></script>\n$&');
-    const put = next !== text ? next : text.replace(/(<script src="_ok\/ok\.[\w]+\.js"><\/script>\n)(?![\s\S]*<script src="_ok)/, '$1<script src="_ok/ok.floor.js"></script>\n');
+    const text = readFileSync(page, 'utf8'); if (text.includes(`ok.${kind}.js`)) continue;
+    const next = text.replace(/<script src="_ok\/ok\.(film|deck)\.js"><\/script>/, `${tag}\n$&`);
+    const put = next !== text ? next : text.replace(/(<script src="_ok\/ok\.[\w]+\.js"><\/script>\n)(?![\s\S]*<script src="_ok)/, `$1${tag}\n`);
     if (put !== text) { writeFileSync(page, put); done.push(page); }
   }
-  console.log(`${inKit(FLOOR)}${done.length ? `\nLoaded in ${done.join(', ')}` : ''}`);
+  console.log(`${inKit(engine)}${done.length ? `\nLoaded in ${done.join(', ')}` : ''}`);
   process.exit();
 }
 if (kind === 'update') {
   if (!existsSync(inKit(SHARED[0]))) stop(`There is no kit in ${dir}.`);
   // A kit made before a part existed is given it, because the other files may use it.
-  const changed = [...older([...SHARED, ...FILM, ...DECK, FLOOR]), ...SHARED.filter((file) => !existsSync(inKit(file)))];
+  const changed = [...older([...SHARED, ...FILM, ...DECK, ...Object.values(ENGINES)]), ...SHARED.filter((file) => !existsSync(inKit(file)))];
   for (const file of changed) copyFileSync(join(system, file), inKit(file));
   if (existsSync(join(kit, 'look.json'))) writeFileSync(join(kit, 'look.css'), lookToCss(loadLook(join(kit, 'look.json'))));
   console.log(changed.length ? `Updated ${changed.map((file) => file.split('/').pop()).join(', ')}. Look at every page in ${dir} again.` : `${kit} is up to date.`);

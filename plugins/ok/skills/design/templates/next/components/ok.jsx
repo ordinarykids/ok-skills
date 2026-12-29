@@ -160,8 +160,8 @@ export function Flip({ over = false, front, back, className = '', inverse = true
 // The floor: panels that turn over and open, with real weight. Put it in the kit first: new.mjs floor <dir>.
 //   <Floor options={wide} tall={tall} still="/floor.png" label="What it shows" />    tall takes over on a narrow window
 // `still` is a picture of it lying flat, there before anything has loaded.
-let engine;
-const load = () => (engine ??= globalThis.OKFloor ? Promise.resolve() : new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src: '/_ok/ok.floor.js', onload: done, onerror: no }))));
+const engines = {};
+const load = (file, name) => (engines[file] ??= globalThis[name] ? Promise.resolve() : new Promise((done, no) => document.head.append(Object.assign(document.createElement('script'), { src: `/_ok/${file}`, onload: done, onerror: no }))));
 export function Floor({ options, tall, still, stillTall, label, className = '', onPress }) {
   const el = useRef(null), press = useRef(onPress), [narrow, setNarrow] = useState(null), [up, setUp] = useState(false);
   useEffect(() => { press.current = onPress; });
@@ -169,7 +169,7 @@ export function Floor({ options, tall, still, stillTall, label, className = '', 
   useEffect(() => {
     if (narrow === null) return;
     let floor, gone = false; const canvas = el.current, told = (e) => press.current?.(e.detail); setUp(false); canvas.addEventListener('ok-floor', told);
-    load().then(() => { if (gone) return; const css = getComputedStyle(canvas), v = (n) => css.getPropertyValue(n).trim(); floor = globalThis.OKFloor.mount(canvas, { type: { face: css.fontFamily }, colours: { ink: v('--ok-content-primary'), ground: v('--ok-background-primary'), accent: v('--ok-spot'), spot: v('--ok-spot') }, ...(narrow ? tall : options) }); return floor.ready.then(() => !gone && setUp(true)); }).catch(() => {});
+    load('ok.floor.js', 'OKFloor').then(() => { if (gone) return; const css = getComputedStyle(canvas), v = (n) => css.getPropertyValue(n).trim(); floor = globalThis.OKFloor.mount(canvas, { type: { face: css.fontFamily }, colours: { ink: v('--ok-content-primary'), ground: v('--ok-background-primary'), accent: v('--ok-spot'), spot: v('--ok-spot') }, ...(narrow ? tall : options) }); return floor.ready.then(() => !gone && setUp(true)); }).catch(() => {});
     return () => { gone = true; canvas.removeEventListener('ok-floor', told); floor?.destroy(); };
   }, [narrow, options, tall]);
   const ratio = (o) => { const [w, h] = o?.frame ?? o?.grid ?? [16, 9]; return `${w} / ${h}`; };
@@ -179,6 +179,24 @@ export function Floor({ options, tall, still, stillTall, label, className = '', 
       <canvas ref={el} role="img" aria-label={label} />
     </div>
   );
+}
+
+// Things with weight: they fall, roll, can be picked up, and come to rest. Put it in the kit first: new.mjs weight <dir>.
+//   <Weight scene={scene} label="What it shows" onReady={(table) => { … }} />    then table.disc({ … }) drops one more
+// Keep `scene` outside the component, so that it is the same one each time. `avoid` is a selector: nothing falls on those.
+// With `onPress` the things are for choosing, and are not picked up. React keeps what is true. This only moves things.
+export function Weight({ scene, label, across, avoid, hand, className = '', onReady, onTick, onPress, ...rest }) {
+  const el = useRef(null), tell = useRef({}), chooses = Boolean(onPress);
+  useEffect(() => { tell.current = { onReady, onTick, onPress }; });
+  useEffect(() => {
+    let it, gone = false;
+    load('ok.weight.js', 'OKWeight').then(() => {
+      if (gone) return;
+      it = globalThis.OKWeight.mount(el.current, { scene, across, avoid, hand, ready: (table) => tell.current.onReady?.(table), tick: (table) => tell.current.onTick?.(table), press: chooses ? (thing, table) => tell.current.onPress?.(thing, table) : undefined });
+    }).catch((error) => console.error(error));
+    return () => { gone = true; it?.destroy(); };
+  }, [scene, across, avoid, hand, chooses]);
+  return <canvas ref={el} role="img" aria-label={label} className={`ok-weight ${className}`} {...rest} />;
 }
 
 export const toast = (text, options) => globalThis.OK.toast(text, options);

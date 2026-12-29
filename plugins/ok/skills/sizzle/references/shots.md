@@ -25,6 +25,7 @@ OK.film({
 | `name`, `beats` | What it is, and how long |
 | `geometry`, `mark` | A flat drawing, or several in turn. Below |
 | `floor` | Panels that open, turn over and fall. Below |
+| `weight` | Things that fall, roll and knock into each other. Below |
 | `form` | A scene of dots, by name. `'stop'` gathers every dot into the full stop of the words |
 | `camera` | For a scene of dots or your own marks. Below |
 | `cut` | How it arrives: `morph`, `swell`, `through`, `hard`. Left out, it is a swell when the ground changes, a morph when both sides have geometry or both have a form, and hard otherwise |
@@ -78,6 +79,21 @@ Run `new.mjs floor <folder>` once. `parts`, prints, `under` and `plan` are in `$
 - `tall: { floor: { grid: [9, 16], parts: […] } }` lays it out again for a phone. Use the same names, and one `plan` does for both.
 - A shot is a floor, or a drawing, or dots. `words` can go on top, though words on the panels are better.
 - A film with a floor plays from its folder, and uses the graphics chip to render.
+
+## Things with weight
+
+```js
+const bean = (t) => { t.line(-20, 1, 40, 1); t.disc({ name: 'bean', kind: 'half', r: 1.4, x: 11, y: t.height + 2 }); };
+{ beats: 5, weight: bean, words: { say: 'One.', place: 'top left', in: 'bean lands', by: 'cut' } },
+{ beats: 5, cut: 'swell', from: 'bean', ground: 'inverse', words: { say: 'Then all of it.', size: 'fill', place: 'middle left', in: 1, by: 'cut' } },
+```
+
+Run `new.mjs weight <folder>` once. How to write a scene, seven to start from, and `view`, `from`, `loud` and `across` are in `${CLAUDE_PLUGIN_ROOT}/skills/design/references/weight.md`. **The times in a scene are beats of the shot.** A physics engine works out the whole shot beforehand, so it scrubs and renders like any other, and each landing is heard.
+
+- `in`, `out` and a sound's `at` can be a moment instead of a beat: `'bean lands'`, `'ring hits page'`.
+- `from: 'bean'` grows the next ground out of that thing.
+- Let everything come to rest before the film ends, and keep it off the words. `review.mjs` checks both.
+- `tall: { weight: … }` is a table of its own for a phone, 9 across.
 
 ## Type as the picture
 

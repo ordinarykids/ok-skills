@@ -7,7 +7,7 @@ Go through this with the screenshots open, at 1440 and at 390. Then look at 820 
 - [ ] Cover that. Is what is left calm?
 - [ ] Could this be for any other product? If the subject is only in the words, it is not designed yet.
 - [ ] Squint. Is type the first thing you see, or a picture that fills its frame to the edge? A small picture floating in the middle is neither.
-- [ ] Every picture is flat geometry, a mark, a measured figure, type, a real screen or a supplied photograph. Any drawn person, tool, house or shaded solid comes out. A floor (`floor.md`) is flat ink, starts and ends shut, and is the only expressive thing in its view. Icons stay at 24px or under.
+- [ ] Every picture is flat geometry, a mark, a measured figure, type, a real screen or a supplied photograph. Any drawn person, tool, house or shaded solid comes out. A floor (`floor.md`) is flat ink, starts and ends shut, and is the only expressive thing in its view. So are things with weight (`weight.md`): they come to rest, clear of the words, and a button does what the hand can. Icons stay at 24px or under.
 - [ ] Is it pure ink on a plain ground? No grey wash, texture or tint that nobody asked for.
 
 **Grid and space**

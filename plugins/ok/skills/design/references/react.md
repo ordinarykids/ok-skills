@@ -24,7 +24,7 @@ Replace the subject, the words, both routes, `app/icon.svg` and the name in `pac
 ## Parts
 
 ```jsx
-import { Part, Show, Plate, Fact, Carousel, Nav, Picks, Flip, Floor, Swap, Segment, Stepper, Sheet, Shuffle, toast } from '../components/ok';
+import { Part, Show, Plate, Fact, Carousel, Nav, Picks, Flip, Floor, Weight, Swap, Segment, Stepper, Sheet, Shuffle, toast } from '../components/ok';
 
 <Part is="fit" as="h1" className="ok-fit">Every mark is taken</Part>
 <div className="ok-media" style={{ '--ratio': '3 / 2' }}><Show name={view} weight={2} label="What it shows" /></div>
@@ -45,6 +45,20 @@ The floor (`floor.md`) has two parts of its own. Run `new.mjs floor <dir>` first
 ```
 
 `Flip` takes its side from React, which is how a row of cards can turn as something happens. `Floor` needs `options` and `tall` made outside the component, so that they are the same object each time. It fetches the 5 MB only when it is on the page. `still` is a picture of it lying flat, for the moment before: `floor.flat(pen, 0, 0, width, height)` draws one.
+
+Things with weight (`weight.md`) are one part. Run `new.mjs weight <dir>` first:
+
+```jsx
+'use client';
+const heap = (t) => { t.tray(1); };                       // outside the component, so that it is the same one each time
+
+const table = useRef(null), [many, setMany] = useState(0);
+<Weight scene={heap} avoid=".first h1" className="ok-weight--fill" label="Beans in a heap" onReady={(t) => { table.current = t; }} />
+<button className="ok-button" onClick={() => { table.current?.disc({ r: 0.4, x: 8, y: table.current.height + 1 }); setMany(many + 1); }}>Add one</button>
+<Weight scene={three} onPress={(thing) => choose(thing.name)} label="Three to choose from" />
+```
+
+React keeps the count and the choice. The table only shows them. `onReady` comes again when the page changes shape, with an empty table: put back what React knows is there.
 
 Everything that only looks a certain way is a class, exactly as in `components.md`: write `className="ok-button"`, not a Button component, until the app repeats it with its own rules.
 

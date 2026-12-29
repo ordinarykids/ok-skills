@@ -26,6 +26,7 @@ If nothing shares a shape, one of these usually does the work:
 | **Two sides** | Two halves of the frame that do the same thing apart, and meet |
 | **A mark** | A full stop, a cursor, a tick: it leaves the words and goes to work |
 | **A floor** | A blank page of panels. They knock, turn over and fall through, and at the end it is shut: `floor` in `shots.md` |
+| **A weight** | One thing is dropped. It tips, knocks over or sets off everything after it, and lies still at the end: `weight` in `shots.md` |
 | **A gesture** | A turn, a pour, a fold, a knock. Every shot is that same movement by something else |
 
 Test it: say the film to someone in one breath. If it needs "and then we also see", take that out.

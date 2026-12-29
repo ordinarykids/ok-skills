@@ -34,6 +34,8 @@ The OK looks forbid shadows, gradients, bevels, glass, texture and shaded solids
 
 **The page is also a floor.** It looks printed, and now and then a part of it turns over, opens on a shaft or falls through, with real weight. It stays flat ink: the sides of things are ruled with lines. It is an expressive moment, so there is one to a view, and it starts and ends shut. When and how: `${CLAUDE_PLUGIN_ROOT}/skills/design/references/floor.md`.
 
+**Things can have weight.** Seen from the side, discs, slabs and letters fall, roll, pile up, tip a balance and come to rest, in a film or under the hand on a page. That is an expressive moment too, for a subject with amounts, or where one thing sets off another: `${CLAUDE_PLUGIN_ROOT}/skills/design/references/weight.md`.
+
 A mood board or client brand makes a new look. It can change colour, typeface, shape, imagery and logo, including things the OK looks forbid. The craft rules still apply. How to make one: `${CLAUDE_PLUGIN_ROOT}/skills/design/references/looks.md`.
 
 ## Roles
@@ -65,7 +67,7 @@ Also set by the look: `--ok-font`, `--ok-font-reading` (long text), `--ok-weight
 - **Space:** `--ok-space-1` 4, `2` 8, `3` 12, `4` 16, `5` 20, `6` 24, `8` 32, `10` 40, `12` 48, `16` 64, `24` 96, `32` 128 (px). Inside a group 8 to 16, between groups 32 to 48, between sections 96 to 128.
 - **Grid:** `.ok-wrap` holds the page at 1264px with a 48px gutter (24px on a phone). `.ok-grid` is 12 columns, 24px apart.
 - **Type:** `.ok-fit` with `data-ok="fit"` (as wide as its column), `.ok-display-l` (56 to 176px), `-m` 52, `-s` 44, `-xs` 36. `.ok-heading-l` 32, `-m` 28, `-s` 24, `-xs` 20. `.ok-label-l` 18, `-m` 16, `-s` 14, `-xs` 12. `.ok-paragraph-l` 18, `-m` 16, `-s` 14, `-xs` 12. Use three or four sizes on a page, and make the jump between them large.
-- **Time:** `--ok-dur-1` 100ms, `2` 200, `3` 300, `4` 500, `5` 800. Ease with `--ok-ease-out` to arrive, `--ok-ease-in` to leave, `--ok-ease-in-out` to move between two places. Type, buttons and sheets never bounce. Only a panel of the floor may knock and settle.
+- **Time:** `--ok-dur-1` 100ms, `2` 200, `3` 300, `4` 500, `5` 800. Ease with `--ok-ease-out` to arrive, `--ok-ease-in` to leave, `--ok-ease-in-out` to move between two places. Type, buttons and sheets never bounce. Only a panel of the floor, or a thing with weight, may knock and settle.
 - **Deck:** a slide is 1600 by 900, with a margin of 64, and a headline takes the largest size that fits: `${CLAUDE_PLUGIN_ROOT}/skills/presentation/references/slides.md`.
 - **Film:** 30 frames a second, counted in beats, with type sized to the frame and a safe edge of 6%: `${CLAUDE_PLUGIN_ROOT}/skills/sizzle/references/shots.md`. A headline line rolls in over 17 frames, lines 3 frames apart, and out over 16. Forms and studies loop in 240.
 
@@ -78,6 +80,7 @@ Run with Node 22 or later, from any folder.
 | `node ${CLAUDE_PLUGIN_ROOT}/system/tools/new.mjs <prototype\|landing\|board\|motion-study\|film\|deck\|next> <dir> [--look <name or path.json>] [--name <name>]` | Starts a page, with the system copied beside it in `_ok/`. `next` starts a Next.js app instead, with it in `public/_ok/`. `deck` takes `--template pitch\|readout\|showcase\|keynote`. `--name` is the name of the file, in one word, and for a deck it is what stands at the foot of every slide. Write the page's `<title>` yourself. Never overwrites, and stops if the `_ok/` there is an older copy. |
 | `node ${CLAUDE_PLUGIN_ROOT}/system/tools/new.mjs update <dir>` | Brings an older `_ok/` up to date. Look at every page in that folder again after it. |
 | `node ${CLAUDE_PLUGIN_ROOT}/system/tools/new.mjs floor <dir>` | Puts the floor in a page, a film, a deck or a Next.js app that is already there. 5 MB, so only where it is used. |
+| `node ${CLAUDE_PLUGIN_ROOT}/system/tools/new.mjs weight <dir>` | Puts weight in a page, a film or a Next.js app that is already there. 224 KB. |
 | `node ${CLAUDE_PLUGIN_ROOT}/system/tools/check.mjs <file.html>` | Checks the rules a machine can see. |
 | `node ${CLAUDE_PLUGIN_ROOT}/system/tools/shot.mjs <file.html> --out <dir>` | Full-page screenshots at 1440 and 390, of a file or of an app running at `http://localhost:…`. Fails on a console error, a network request or a page that scrolls sideways. `--size 1080x1350` for a still (several with commas), `--widths 820,375` for others, `--reduced` for reduced motion, which also gives a study's still. `--do "<javascript>"` runs a step in the page and shoots what it leads to; repeat it to go on from there. `await` works in it. `--frames 0,30,60` puts frames of a study on one sheet. `--at 0,1.5,3` does that for a page that moves by itself, in seconds after it opens. |
 | `node ${CLAUDE_PLUGIN_ROOT}/system/tools/bundle.mjs <file.html>` | One file with everything inside, in `dist/`. |

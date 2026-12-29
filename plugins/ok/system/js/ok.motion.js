@@ -332,7 +332,7 @@
     if (target.dataset.okOpen && target.matches('a')) e.preventDefault(); // it leads somewhere only without the script
     if (target.dataset.okOpen) sheet(document.querySelector(target.dataset.okOpen)).toggle();
     else if (target.dataset.okPlay) {
-      const at = document.querySelector(target.dataset.okPlay), field = at?.okDots ?? at?.okFloor;
+      const at = document.querySelector(target.dataset.okPlay), field = at?.okDots ?? at?.okFloor ?? at?.okWeight;
       if (!field) return;
       field.playing ? field.pause() : field.play();
       label(target, field);
