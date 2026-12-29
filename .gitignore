@@ -4,6 +4,7 @@
 !/.claude-plugin/
 !/plugins/
 !/README.md
+!/LICENSE
 !/THIRD-PARTY.md
 node_modules/
 .next/

@@ -65,4 +65,8 @@ claude plugin update ok@ok-skills
 - Raise `version` in `plugins/ok/.claude-plugin/plugin.json` with every change, or nobody gets it.
 - Only render code that you trust. The skills open pages in Chrome on your computer.
 
-The people, places, companies and numbers in the examples are invented. [Code by other people](THIRD-PARTY.md) is used under its own licences.
+The people, places, companies and numbers in the examples are invented.
+
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it, for work too, as long as the copyright notice stays with it. [Code by other people](THIRD-PARTY.md) is used under its own licences.
